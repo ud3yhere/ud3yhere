@@ -1,674 +1,934 @@
-// Draws every animated SVG card into profile/cards/ and writes README.md.
-// Content lives in profile/config.json. Everything is static: no GitHub API, no Action.
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
-import subsetFont from 'subset-font';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import sharp from "sharp";
+import subsetFont from "subset-font";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
-const CARD_DIR = path.join(__dirname, 'cards');
-const cfg = JSON.parse(await fs.readFile(path.join(__dirname, 'config.json'), 'utf8'));
+const ROOT = process.cwd();
+const PROFILE_DIR = join(ROOT, "profile");
+const CARDS_DIR = join(PROFILE_DIR, "cards");
+const CONFIG_PATH = join(PROFILE_DIR, "config.json");
 
-// ---------------------------------------------------------------- palette
-const C = {
-  bg: '#000000',
-  surface: '#0A0A0A',
-  border: '#1F1F1F',
-  text: '#FFFFFF',
-  sec: '#A3A3A3',
-  accent: '#FE6B3D',
-  shades: ['#1A0F0A', '#5C2713', '#A5421F', '#FE6B3D', '#FF9A74'],
-  ring: '#2A2A2A',
-};
-const [S0, S1, S2, S3, S4] = C.shades;
+mkdirSync(CARDS_DIR, { recursive: true });
 
-// ---------------------------------------------------------------- font
-const FONT_DIR = path.join(ROOT, 'node_modules/@fontsource/jetbrains-mono/files');
-const FONT = {
-  400: await fs.readFile(path.join(FONT_DIR, 'jetbrains-mono-latin-400-normal.woff2')),
-  700: await fs.readFile(path.join(FONT_DIR, 'jetbrains-mono-latin-700-normal.woff2')),
-};
-const ADV = 0.6; // JetBrains Mono advance width, in em
+const config = JSON.parse(readFileSync(CONFIG_PATH, "utf8"));
+const T = config.theme;
 
-// ---------------------------------------------------------------- helpers
-const esc = (s) =>
-  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const r2 = (n) => +Number(n).toFixed(2);
+function loadJetBrainsFontBuffer(weight) {
+  const base = join(ROOT, "node_modules", "@fontsource", "jetbrains-mono", "files");
+  const candidates = [
+    `jetbrains-mono-latin-${weight}-normal.woff2`,
+    `jetbrains-mono-latin-${weight}-normal.woff`,
+    `jetbrains-mono-all-${weight}-normal.woff`,
+  ];
+  for (const name of candidates) {
+    const p = join(base, name);
+    if (existsSync(p)) return readFileSync(p);
+  }
+  throw new Error(
+    `JetBrains Mono (${weight}) not found in ${base}. Run "npm install" first.`
+  );
+}
+
+const FONT_REG_BUF = loadJetBrainsFontBuffer(400);
+const FONT_BOLD_BUF = loadJetBrainsFontBuffer(700);
+
+async function buildFontFaceCss(textUsed, weights = [400, 700]) {
+  const uniqueChars = [...new Set(textUsed.replace(/\s+/g, " "))].join("");
+  if (!uniqueChars) return "";
+  const rules = [];
+  for (const w of weights) {
+    const src = w === 700 ? FONT_BOLD_BUF : FONT_REG_BUF;
+    const subsetBuf = await subsetFont(src, uniqueChars, { targetFormat: "woff2" });
+    const b64 = subsetBuf.toString("base64");
+    rules.push(
+      `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:${w};src:url(data:font/woff2;base64,${b64}) format('woff2');}`
+    );
+  }
+  return rules.join("\n");
+}
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 function wrapText(text, maxChars) {
+  const words = String(text).trim().split(/\s+/);
   const lines = [];
-  let cur = '';
-  for (const word of text.split(/\s+/)) {
-    let w = word;
-    while (w.length > maxChars) {
-      if (cur) { lines.push(cur); cur = ''; }
-      lines.push(w.slice(0, maxChars - 1) + '-');
-      w = w.slice(maxChars - 1);
+  let line = "";
+  for (const w of words) {
+    const next = line ? `${line} ${w}` : w;
+    if (next.length > maxChars && line) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = next;
     }
-    if (!cur) cur = w;
-    else if ((cur + ' ' + w).length <= maxChars) cur += ' ' + w;
-    else { lines.push(cur); cur = w; }
   }
-  if (cur) lines.push(cur);
+  if (line) lines.push(line);
   return lines;
 }
 
-// ---------------------------------------------------------------- animation kinds
-// Every element's base style is its FINISHED state, so prefers-reduced-motion
-// (animation: none) shows the finished card.
-const KINDS = {
-  pop:  { H: 'opacity:0;transform:scale(.2)', V: 'opacity:1;transform:scale(1)', C: 'opacity:0;transform:scale(.6)', ease: 'cubic-bezier(.2,.9,.3,1.15)' },
-  rise: { H: 'opacity:0;transform:translateY(10px)', V: 'opacity:1;transform:translateY(0)', C: 'opacity:0;transform:translateY(0)', ease: 'ease-out' },
-  fade: { H: 'opacity:0', V: 'opacity:1', C: 'opacity:0', ease: 'ease-out' },
-  grow: { H: 'opacity:0;transform:scale(0)', V: 'opacity:1;transform:scale(1)', C: 'opacity:0;transform:scale(1)', ease: 'cubic-bezier(.16,1,.3,1)' },
-  draw: { H: 'stroke-dasharray:1;stroke-dashoffset:1;opacity:1', V: 'stroke-dasharray:1;stroke-dashoffset:0;opacity:1', C: 'stroke-dasharray:1;stroke-dashoffset:0;opacity:0', ease: 'ease-in-out' },
-};
-
-class Card {
-  constructor(name, w, h, L = 12, title = '') {
-    Object.assign(this, { name, w, h, L, title });
-    this.body = [];
-    this.defs = [];
-    this.used = { 400: new Set([' ']), 700: new Set([' ']) };
-    this.anims = new Map();
-    this.kf = [];
-    this.cls = [];
-    this.extraCss = [];
-    this.boxes = [];
-    this.clearAt = L - 1.6;
-    this.clearDur = 0.6;
-  }
-
-  add(s) { this.body.push(s); return this; }
-
-  pc(t) { return +Math.max(0, Math.min(100, (t / this.L) * 100)).toFixed(3); }
-
-  // returns class names for an element that builds at t0 (s) over dur (s), holds, clears, loops
-  anim(kind, t0, dur, o = {}) {
-    const clear = o.clear ?? this.clearAt;
-    const cdur = o.clearDur ?? this.clearDur;
-    if (t0 + dur > clear) throw new Error(`${this.name}: build (${t0}+${dur}) runs past clear (${clear})`);
-    if (clear + cdur >= this.L) throw new Error(`${this.name}: clear runs past loop`);
-    const key = [kind, t0, dur, clear, cdur].join('|');
-    let n = this.anims.get(key);
-    if (!n) {
-      n = 'a' + this.anims.size;
-      this.anims.set(key, n);
-      const k = KINDS[kind];
-      let f = `0%{${k.H}}`;
-      if (t0 > 0) f += `${this.pc(t0)}%{${k.H}}`;
-      f += `${this.pc(t0 + dur)}%{${k.V}}${this.pc(clear)}%{${k.V}}${this.pc(clear + cdur)}%{${k.C}}100%{${k.C}}`;
-      this.kf.push(`@keyframes ${n}{${f}}`);
-      this.cls.push(`.${n}{animation:${n} ${this.L}s ${k.ease} infinite both}`);
-    }
-    return `an ${n}`;
-  }
-
-  custom(name, frames, ease = 'ease-in-out') {
-    this.kf.push(`@keyframes ${name}{${frames}}`);
-    this.cls.push(`.${name}{animation:${name} ${this.L}s ${ease} infinite both}`);
-    return `an ${name}`;
-  }
-
-  // returns a <text> string; registers glyphs for subsetting and a box for overlap checks
-  text(x, y, str, o = {}) {
-    const { size = 16, weight = 400, fill = C.text, anchor = 'start', cls = '', check = true } = o;
-    for (const ch of str) {
-      if (ch.codePointAt(0) > 126) throw new Error(`${this.name}: non-ASCII character in "${str}"`);
-      this.used[weight].add(ch);
-    }
-    const wd = str.length * ADV * size;
-    const x0 = anchor === 'middle' ? x - wd / 2 : anchor === 'end' ? x - wd : x;
-    if (check) this.boxes.push({ x0, x1: x0 + wd, y0: y - size * 0.78, y1: y + size * 0.25, label: str });
-    return `<text x="${r2(x)}" y="${r2(y)}" font-size="${size}" font-weight="${weight}" fill="${fill}"${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}${cls ? ` class="${cls}"` : ''}>${esc(str)}</text>`;
-  }
-
-  check(margin = 6) {
-    const errs = [];
-    for (const b of this.boxes) {
-      if (b.x0 < margin || b.x1 > this.w - margin || b.y0 < margin || b.y1 > this.h - margin)
-        errs.push(`CLIPPED  ${this.name}: "${b.label}"`);
-    }
-    for (let i = 0; i < this.boxes.length; i++) {
-      for (let j = i + 1; j < this.boxes.length; j++) {
-        const a = this.boxes[i], b = this.boxes[j];
-        if (!(a.x1 <= b.x0 + 0.5 || b.x1 <= a.x0 + 0.5 || a.y1 <= b.y0 + 0.5 || b.y1 <= a.y0 + 0.5))
-          errs.push(`OVERLAP  ${this.name}: "${a.label}" x "${b.label}"`);
-      }
-    }
-    return errs;
-  }
-
-  async write() {
-    let faces = '';
-    for (const wgt of [400, 700]) {
-      if (this.used[wgt].size <= 1) continue;
-      const buf = await subsetFont(FONT[wgt], [...this.used[wgt]].join(''), { targetFormat: 'woff2' });
-      faces += `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:${wgt};src:url(data:font/woff2;base64,${buf.toString('base64')}) format('woff2')}`;
-    }
-    const css = [
-      faces,
-      `text{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}`,
-      `.an{transform-box:fill-box;transform-origin:center}`,
-      ...this.cls,
-      ...this.kf,
-      ...this.extraCss,
-      `@media (prefers-reduced-motion:reduce){.an{animation:none!important}}`,
-    ].join('\n');
-    const svg =
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${this.w}" height="${this.h}" viewBox="0 0 ${this.w} ${this.h}" role="img" aria-label="${esc(this.title)}">\n` +
-      `<title>${esc(this.title)}</title>\n<defs>${this.defs.join('')}</defs>\n<style>\n${css}\n</style>\n` +
-      this.body.join('\n') +
-      `\n</svg>\n`;
-    const file = path.join(CARD_DIR, this.name + '.svg');
-    await fs.writeFile(file, svg);
-    return { file, bytes: Buffer.byteLength(svg) };
-  }
+function extractTrailingNumber(url) {
+  const m = String(url || "").match(/\/(\d+)\/?$/);
+  return m ? m[1] : null;
 }
 
-// shared bits ---------------------------------------------------------
-const arrowPath = (x1, x2, y, head = 8) => {
-  const d = Math.sign(x2 - x1) || 1;
-  return `M${r2(x1)} ${r2(y)}L${r2(x2)} ${r2(y)}M${r2(x2 - d * head)} ${r2(y - head * 0.6)}L${r2(x2)} ${r2(y)}L${r2(x2 - d * head)} ${r2(y + head * 0.6)}`;
-};
-
-const registry = []; // { card, alt }
-const warnings = [];
-const problems = [];
-
-async function emit(card, alt) {
-  problems.push(...card.check());
-  const out = await card.write();
-  registry.push({ name: card.name, alt, ...out });
-  return card.name;
-}
-
-// ================================================================ SECTION 1: pixel portrait
-const N = 40;
-const CELL = 10;
-const GRID_X = (1280 - N * CELL) / 2;
-const GRID_Y = 10;
-
-async function gridFromPhoto(file) {
-  const base = await sharp(file).rotate().toBuffer();
-  const meta = await sharp(base).metadata();
-  let img = sharp(base);
-  const crop = cfg.portrait?.crop;
-  if (crop) {
-    const side = Math.round(crop.size * Math.min(meta.width, meta.height));
-    img = img.extract({ left: Math.round(crop.x * meta.width), top: Math.round(crop.y * meta.height), width: side, height: side });
-    img = sharp(await img.toBuffer());
-  }
-  const cropped = await img.resize(N * 4, N * 4, { fit: 'cover', position: sharp.strategy.attention }).toBuffer();
-  const small = (s) => s.resize(N, N, { kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
-  const data = await small(sharp(cropped));                                          // original pixels: background detection
-  const dataC = await small(sharp(cropped).clahe({ width: 40, height: 40, maxSlope: 2 })); // local contrast: facial features
-  const px = (i) => [data[i * 3], data[i * 3 + 1], data[i * 3 + 2]];
-  // background colour = median of the two outer rings
-  const border = [];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (Math.min(x, y, N - 1 - x, N - 1 - y) < 2) border.push(px(y * N + x));
-  const med = (k) => border.map((p) => p[k]).sort((a, b) => a - b)[Math.floor(border.length / 2)];
-  const bgc = [med(0), med(1), med(2)];
-  const dist = (i) => { const p = px(i); return Math.hypot(p[0] - bgc[0], p[1] - bgc[1], p[2] - bgc[2]); };
-  // flood fill the plain background inward from the border
-  const isBg = new Uint8Array(N * N);
-  const queue = [];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    if (Math.min(x, y, N - 1 - x, N - 1 - y) === 0 && dist(y * N + x) < 38) { isBg[y * N + x] = 1; queue.push([x, y]); }
-  }
-  while (queue.length) {
-    const [x, y] = queue.pop();
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const nx = x + dx, ny = y + dy;
-      if (nx < 0 || ny < 0 || nx >= N || ny >= N || isBg[ny * N + nx]) continue;
-      if (dist(ny * N + nx) < 38) { isBg[ny * N + nx] = 1; queue.push([nx, ny]); }
-    }
-  }
-  // luminance of the subject, stretched between its 5th and 95th percentile
-  const lum = (i) => 0.2126 * dataC[i * 3] + 0.7152 * dataC[i * 3 + 1] + 0.0722 * dataC[i * 3 + 2];
-  const fg = [];
-  for (let i = 0; i < N * N; i++) if (!isBg[i]) fg.push(lum(i));
-  fg.sort((a, b) => a - b);
-  const lo = fg[Math.floor(fg.length * 0.05)] ?? 0;
-  const hi = fg[Math.floor(fg.length * 0.95)] ?? 255;
-  const out = [];
-  for (let i = 0; i < N * N; i++) {
-    if (isBg[i]) { out.push(S0); continue; }
-    const t = Math.max(0, Math.min(1, (lum(i) - lo) / Math.max(1, hi - lo)));
-    out.push(t < 0.2 ? S1 : t < 0.5 ? S2 : t < 0.8 ? S3 : S4);
+function squareUnderlineSvg(x, y, count = 10, classPrefix = "sq") {
+  const palette = [T.accent, T.shades[4], T.accent, T.accent, T.shades[2], T.accent, T.shades[4], T.accent, T.shades[2], T.shades[1]];
+  let out = "";
+  for (let i = 0; i < count; i++) {
+    out += `<rect class="${classPrefix} ${classPrefix}-${i}" x="${x + i * 12}" y="${y}" width="8" height="8" rx="2" fill="${palette[i % palette.length]}"/>`;
   }
   return out;
 }
 
-async function gridFromMark() {
-  const { data, info } = await sharp(path.join(__dirname, 'fallback.svg'), { density: 600 })
-    .resize(400, 400, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }) // keeps the ~3:2 proportions
+function squareUnderlineCss(count = 10, classPrefix = "sq", startPct = 2, stepPct = 0.7) {
+  let css = "";
+  for (let i = 0; i < count; i++) {
+    const s = (startPct + i * stepPct).toFixed(2);
+    const e = (startPct + i * stepPct + 2.2).toFixed(2);
+    const clearS = (86 + i * 0.5).toFixed(2);
+    const clearE = (89 + i * 0.5).toFixed(2);
+    css += `@keyframes ${classPrefix}k${i}{0%,${s}%{opacity:0;transform:scale(0.4)}${e}%,${clearS}%{opacity:1;transform:scale(1)}${clearE}%,100%{opacity:0;transform:scale(0.4)}}`;
+    css += `.${classPrefix}-${i}{transform-box:fill-box;transform-origin:center;animation:${classPrefix}k${i} 12s ease-out infinite;}`;
+  }
+  return css;
+}
+
+async function sampleAvatarGrid(avatarPath, gridSize) {
+  const { data, info } = await sharp(avatarPath)
+    .rotate()
+    .resize(400, 400, { fit: "cover", position: sharp.strategy.attention })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const { width, height, channels } = info;
+  const cellW = width / gridSize;
+  const cellH = height / gridSize;
+
+  const cornerSamples = [];
+  const samplePatch = (x0, y0, x1, y1) => {
+    for (let y = y0; y < y1; y += 2) {
+      for (let x = x0; x < x1; x += 2) {
+        const idx = (y * width + x) * channels;
+        cornerSamples.push([data[idx], data[idx + 1], data[idx + 2]]);
+      }
+    }
+  };
+  samplePatch(0, 0, 32, 32);
+  samplePatch(width - 32, 0, width, 32);
+  samplePatch(0, height - 32, 32, height);
+  samplePatch(width - 32, height - 32, width, height);
+
+  const bgRgb = cornerSamples
+    .reduce((acc, c) => [acc[0] + c[0], acc[1] + c[1], acc[2] + c[2]], [0, 0, 0])
+    .map((v) => v / cornerSamples.length);
+
+  const cells = Array.from({ length: gridSize }, () => new Array(gridSize));
+  const fgLum = [];
+
+  for (let r = 0; r < gridSize; r++) {
+    for (let c = 0; c < gridSize; c++) {
+      let rSum = 0, gSum = 0, bSum = 0, n = 0;
+      const yStart = Math.floor(r * cellH);
+      const yEnd = Math.floor((r + 1) * cellH);
+      const xStart = Math.floor(c * cellW);
+      const xEnd = Math.floor((c + 1) * cellW);
+      for (let y = yStart; y < yEnd; y++) {
+        for (let x = xStart; x < xEnd; x++) {
+          const idx = (y * width + x) * channels;
+          rSum += data[idx];
+          gSum += data[idx + 1];
+          bSum += data[idx + 2];
+          n++;
+        }
+      }
+      const mr = rSum / n, mg = gSum / n, mb = bSum / n;
+      const lum = 0.299 * mr + 0.587 * mg + 0.114 * mb;
+      const dist = Math.hypot(mr - bgRgb[0], mg - bgRgb[1], mb - bgRgb[2]);
+      const rad = Math.hypot((c - (gridSize - 1) / 2) / (gridSize / 2), (r - (gridSize - 1) / 2) / (gridSize / 2));
+      const isBg = dist < 34 && rad > 0.62;
+      cells[r][c] = { lum, isBg };
+      if (!isBg) fgLum.push(lum);
+    }
+  }
+
+  fgLum.sort((a, b) => a - b);
+  const p = (q) => fgLum[Math.min(fgLum.length - 1, Math.floor(fgLum.length * q))] ?? 128;
+  const t1 = p(0.18), t2 = p(0.45), t3 = p(0.75);
+
+  const grid = Array.from({ length: gridSize }, () => new Array(gridSize));
+  for (let r = 0; r < gridSize; r++) {
+    for (let c = 0; c < gridSize; c++) {
+      const { lum, isBg } = cells[r][c];
+      if (isBg) grid[r][c] = T.shades[0];
+      else if (lum < t1) grid[r][c] = T.shades[1];
+      else if (lum < t2) grid[r][c] = T.shades[2];
+      else if (lum < t3) grid[r][c] = T.shades[3];
+      else grid[r][c] = T.shades[4];
+    }
+  }
+  return grid;
+}
+
+async function sampleFallbackGrid(fallbackPath, gridSize) {
+  const { data, info } = await sharp(fallbackPath, { density: 300 })
+    .resize(400, 400, {
+      fit: "contain",
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  const cov = new Float32Array(N * N);
-  const cs = info.width / N;
-  for (let cy = 0; cy < N; cy++) for (let cx = 0; cx < N; cx++) {
-    let sum = 0;
-    for (let y = 0; y < cs; y++) for (let x = 0; x < cs; x++) sum += data[((cy * cs + y) * info.width + (cx * cs + x)) * 4 + 3];
-    cov[cy * N + cx] = sum / (cs * cs * 255);
-  }
-  const filled = (x, y) => x >= 0 && y >= 0 && x < N && y < N && cov[y * N + x] >= 0.5;
-  const out = [];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const c = cov[y * N + x];
-    if (c >= 0.5) {
-      const litEdge = !filled(x, y - 1) || !filled(x - 1, y);   // top / left edge catches the light
-      const darkEdge = !filled(x, y + 1) || !filled(x + 1, y);  // bottom / right edge
-      out.push(litEdge ? S4 : darkEdge ? S2 : S3);
-    } else out.push(c >= 0.2 ? S1 : S0);
-  }
-  return out;
-}
 
-async function portraitCard() {
-  const photo = process.env.AVATAR_PATH || path.join(__dirname, 'avatar.jpg');
-  let grid, source;
-  try {
-    await fs.access(photo);
-    grid = await gridFromPhoto(photo);
-    source = 'photo';
-  } catch (e) {
-    if (e.code !== 'ENOENT') console.warn(`portrait: could not read ${photo}: ${e.message}`);
-    grid = await gridFromMark();
-    source = 'fallback mark';
-  }
-  console.log(`PORTRAIT: ${source}`);
+  const { width, height, channels } = info;
+  const cellW = width / gridSize;
+  const cellH = height / gridSize;
 
-  const L = 12;
-  const alt = source === 'photo'
-    ? 'Pixel-art portrait of me, redrawn as a 40 by 40 grid of orange squares on black.'
-    : 'Pixel-art orange mark on black, drawn as a 40 by 40 grid of orange squares.';
-  const c = new Card('portrait', 1280, 420, L, alt);
-  c.clearAt = 10.4;
-  c.add(`<rect width="1280" height="420" fill="${C.bg}"/>`);
-  const cells = [];
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const band = Math.round(Math.hypot(x - 19.5, y - 19.5));
-    const cls = c.anim('pop', 0.15 + band * 0.065, 0.45);
-    cells.push(`<rect class="${cls}" x="${GRID_X + x * CELL + 1}" y="${GRID_Y + y * CELL + 1}" width="8" height="8" rx="2" fill="${grid[y * N + x]}"/>`);
-  }
-  c.add(`<g>${cells.join('')}</g>`);
-  // soft orange sweep, clipped to the grid
-  c.defs.push(`<clipPath id="gc"><rect x="${GRID_X}" y="${GRID_Y}" width="${N * CELL}" height="${N * CELL}"/></clipPath>`);
-  c.defs.push(`<linearGradient id="sw" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${C.accent}" stop-opacity="0"/><stop offset=".5" stop-color="${C.accent}" stop-opacity=".32"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></linearGradient>`);
-  const tS = 3.4;
-  const sweep = c.custom('sweepk',
-    `0%{opacity:0;transform:translateX(-240px)}${c.pc(tS)}%{opacity:0;transform:translateX(-240px)}${c.pc(tS + 0.3)}%{opacity:1;transform:translateX(-160px)}` +
-    `${c.pc(tS + 2.0)}%{opacity:1;transform:translateX(380px)}${c.pc(tS + 2.3)}%{opacity:0;transform:translateX(400px)}100%{opacity:0;transform:translateX(-240px)}`, 'linear');
-  c.extraCss.push('.sweep{opacity:0}');
-  c.add(`<g clip-path="url(#gc)"><rect class="${sweep} sweep" x="${GRID_X}" y="${GRID_Y}" width="240" height="${N * CELL}" fill="url(#sw)"/></g>`);
-  await emit(c, alt);
-  return source;
-}
+  const cov = Array.from({ length: gridSize }, () => new Array(gridSize).fill(0));
+  let minR = gridSize, maxR = 0;
 
-// ================================================================ headings
-function underlineSquares(c, x, y, t0) {
-  const shades = [S3, S3, S3, S3, S3, S3, S3, S3, S2, S1];
-  return shades.map((s, i) =>
-    `<rect class="${c.anim('pop', t0 + i * 0.07, 0.35)}" x="${x + i * 16}" y="${y}" width="10" height="10" rx="2" fill="${s}"/>`).join('');
-}
-
-async function headingCard(name, heading, paragraph, alt) {
-  const L = 12;
-  const size = 21;
-  const maxChars = Math.floor(1200 / (ADV * size));
-  const lines = paragraph ? wrapText(paragraph, maxChars) : [];
-  const h = paragraph ? 160 + lines.length * 34 + 14 : 150;
-  const c = new Card(name, 1280, h, L, alt);
-  c.add(`<rect width="1280" height="${h}" fill="${C.bg}"/>`);
-  c.add(`<g class="${c.anim('rise', 0.1, 0.5)}">${c.text(40, 78, heading, { size: 46, weight: 700 })}</g>`);
-  c.add(underlineSquares(c, 40, 104, 0.5));
-  lines.forEach((ln, i) => {
-    c.add(`<g class="${c.anim('rise', 0.9 + i * 0.15, 0.5)}">${c.text(40, 168 + i * 34, ln, { size, fill: C.sec })}</g>`);
-  });
-  return emit(c, alt);
-}
-
-async function subHeadingCard(name, label) {
-  const c = new Card(name, 1280, 76, 12, label);
-  c.add(`<rect width="1280" height="76" fill="${C.bg}"/>`);
-  c.add(`<rect class="${c.anim('pop', 0.1, 0.4)}" x="40" y="26" width="12" height="12" rx="2" fill="${C.accent}"/>`);
-  c.add(`<g class="${c.anim('rise', 0.25, 0.5)}">${c.text(66, 40, label, { size: 28, weight: 700 })}</g>`);
-  return emit(c, label);
-}
-
-// ================================================================ SECTION 2: process sequence diagram
-async function processDiagram() {
-  const steps = cfg.process.steps;
-  const L = 14;
-  const H = 450;
-  const alt = `Sequence diagram: ${steps.join(', then ')}. A dashed arrow labelled "${cfg.process.failLabel}" goes from ${steps[4]} back to ${steps[1]}, and an arrow labelled "${cfg.process.loopLabel}" goes from ${steps[5]} back to ${steps[0]}.`;
-  const c = new Card('process-diagram', 1280, H, L, alt);
-  c.clearAt = 12.6;
-  const X = (i) => 120 + 208 * i;
-  const msgs = [
-    { a: 0, b: 1, y: 118 },
-    { a: 1, b: 2, y: 164 },
-    { a: 2, b: 3, y: 210 },
-    { a: 3, b: 4, y: 256 },
-    { a: 4, b: 1, y: 302, kind: 'fail', label: cfg.process.failLabel },
-    { a: 4, b: 5, y: 348 },
-    { a: 5, b: 0, y: 394, kind: 'loop', label: cfg.process.loopLabel },
-  ];
-  const t0 = (k) => 0.9 + 0.4 * k;
-
-  c.add(`<rect x=".5" y=".5" width="1279" height="${H - 1}" rx="14" fill="${C.surface}" stroke="${C.border}"/>`);
-
-  // lifelines
-  c.add(`<g class="${c.anim('fade', 0.5, 0.6)}" stroke="${C.ring}" stroke-width="1.5" stroke-dasharray="4 6">` +
-    steps.map((_, i) => `<line x1="${X(i)}" y1="76" x2="${X(i)}" y2="${H - 22}"/>`).join('') + `</g>`);
-
-  // activation bars at both ends of each message
-  msgs.forEach((m, k) => {
-    for (const p of [m.a, m.b]) {
-      c.add(`<rect class="${c.anim('fade', t0(k), 0.3)}" x="${X(p) - 5}" y="${m.y - 12}" width="10" height="24" rx="2" fill="${S0}" stroke="${S2}"/>`);
+  for (let r = 0; r < gridSize; r++) {
+    for (let c = 0; c < gridSize; c++) {
+      let sum = 0, n = 0;
+      const yStart = Math.floor(r * cellH);
+      const yEnd = Math.floor((r + 1) * cellH);
+      const xStart = Math.floor(c * cellW);
+      const xEnd = Math.floor((c + 1) * cellW);
+      for (let y = yStart; y < yEnd; y++) {
+        for (let x = xStart; x < xEnd; x++) {
+          const alpha = data[(y * width + x) * channels + 3];
+          sum += alpha > 90 ? 1 : 0;
+          n++;
+        }
+      }
+      cov[r][c] = sum / n;
+      if (cov[r][c] >= 0.25) {
+        if (r < minR) minR = r;
+        if (r > maxR) maxR = r;
+      }
     }
-  });
+  }
 
-  // participants
-  steps.forEach((name, i) => {
-    c.add(`<g class="${c.anim('pop', 0.1 + i * 0.08, 0.4)}">` +
-      `<rect x="${X(i) - 84}" y="28" width="168" height="46" rx="8" fill="${C.bg}" stroke="${C.ring}"/>` +
-      `<rect x="${X(i) - 84 + 14}" y="47" width="8" height="8" rx="2" fill="${C.accent}"/>` +
-      c.text(X(i) - 84 + 32, 57, name, { size: 18, weight: 700 }) + `</g>`);
-  });
+  const grid = Array.from({ length: gridSize }, () => new Array(gridSize));
+  const spanR = Math.max(1, maxR - minR);
 
-  // messages
-  const tPulse = t0(msgs.length) + 0.2;
-  msgs.forEach((m, k) => {
-    const d = Math.sign(X(m.b) - X(m.a));
-    const x1 = X(m.a) + d * 5, x2 = X(m.b) - d * 5;
-    const full = arrowPath(x1, x2, m.y);
-    if (m.kind === 'fail') {
-      c.defs.push(`<mask id="mf" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="${H}"><path class="${c.anim('draw', t0(k), 0.4)}" pathLength="1" d="${full}" fill="none" stroke="#fff" stroke-width="16"/></mask>`);
-      const pulse = c.custom('pulsek',
-        `0%{stroke-width:2}${c.pc(tPulse)}%{stroke-width:2}${c.pc(tPulse + 0.4)}%{stroke-width:5}${c.pc(tPulse + 0.8)}%{stroke-width:2}100%{stroke-width:2}`);
-      const head = `M${r2(x2 - d * 8)} ${m.y - 4.8}L${r2(x2)} ${m.y}L${r2(x2 - d * 8)} ${m.y + 4.8}`;
-      c.add(`<g mask="url(#mf)"><g class="${pulse}" fill="none" stroke="${C.accent}" stroke-width="2" stroke-linejoin="round">` +
-        `<path d="M${r2(x1)} ${m.y}L${r2(x2)} ${m.y}" stroke-dasharray="8 6"/><path d="${head}"/></g></g>`);
-    } else {
-      const col = m.kind === 'loop' ? S4 : C.accent;
-      c.add(`<path class="${c.anim('draw', t0(k), 0.4)}" pathLength="1" d="${full}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`);
+  for (let r = 0; r < gridSize; r++) {
+    for (let c = 0; c < gridSize; c++) {
+      const v = cov[r][c];
+      if (v < 0.25) {
+        grid[r][c] = T.shades[0];
+        continue;
+      }
+      let isEdge = v < 0.85;
+      if (!isEdge) {
+        const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+        for (const [dr, dc] of dirs) {
+          const nr = r + dr, nc = c + dc;
+          if (nr < 0 || nr >= gridSize || nc < 0 || nc >= gridSize || cov[nr][nc] < 0.25) {
+            isEdge = true;
+            break;
+          }
+        }
+      }
+      if (isEdge) {
+        grid[r][c] = T.shades[2];
+      } else {
+        const topLight = 1 - (r - minR) / spanR;
+        const centerLight = 1 - Math.abs(c - (gridSize - 1) / 2) / (gridSize / 2);
+        const light = topLight * 0.72 + centerLight * 0.28;
+        grid[r][c] = light > 0.72 ? T.shades[4] : T.shades[3];
+      }
     }
-    if (m.label) {
-      c.add(`<g class="${c.anim('fade', t0(k) + 0.3, 0.3)}">${c.text(640, m.y - 12, m.label, { size: 17, weight: 700, anchor: 'middle' })}</g>`);
+  }
+  return grid;
+}
+
+async function buildPortraitCard() {
+  const { width, height, gridSize, avatarPath, fallbackPath } = config.portrait;
+  const absAvatar = resolve(ROOT, avatarPath);
+  const absFallback = resolve(ROOT, fallbackPath);
+
+  let grid;
+  let portraitSource = "fallback mark";
+
+  if (existsSync(absAvatar)) {
+    try {
+      grid = await sampleAvatarGrid(absAvatar, gridSize);
+      portraitSource = "photo";
+    } catch (err) {
+      console.warn(`Could not read ${avatarPath} (${err.message}); falling back.`);
+      grid = await sampleFallbackGrid(absFallback, gridSize);
+      portraitSource = "fallback mark";
     }
-  });
-  return emit(c, alt);
-}
-
-// ================================================================ SECTION 3: milestones + stories
-async function milestoneCard(i, m) {
-  const W = 420, H = 200, L = 12;
-  const alt = `${m.title}: ${m.detail}`;
-  const c = new Card(`milestone-${i + 1}`, W, H, L, alt);
-  c.clearAt = 10.4;
-  c.add(`<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.surface}" stroke="${C.border}"/>`);
-  C.shades.forEach((s, j) => {
-    c.add(`<rect class="${c.anim('pop', 0.1 + j * 0.08, 0.35)}" x="${28 + j * 16}" y="28" width="10" height="10" rx="2" fill="${s}"/>`);
-  });
-  c.add(`<g class="${c.anim('rise', 0.5, 0.5)}">${c.text(28, 92, m.title, { size: 24, weight: 700 })}</g>`);
-  const lines = wrapText(m.detail, Math.floor((W - 56) / (ADV * 18)));
-  lines.forEach((ln, j) => {
-    c.add(`<g class="${c.anim('rise', 0.7 + j * 0.12, 0.5)}">${c.text(28, 132 + j * 27, ln, { size: 18, fill: C.sec })}</g>`);
-  });
-  return emit(c, alt);
-}
-
-// Step texts are used verbatim from config.json, so columns are packed tightly to keep cards near 300px tall.
-const STORY = { size: 16, lh: 24, pad: 32, gap: 16, labels: ['Problem', 'Investigation', 'Implementation', 'Review', 'Outcome'] };
-STORY.colW = (1280 - 2 * STORY.pad - 4 * STORY.gap) / 5;
-const storyColX = (i) => STORY.pad + i * (STORY.colW + STORY.gap);
-const storyChars = Math.floor(STORY.colW / (ADV * STORY.size));
-
-function storyProblems(s) {
-  const out = [];
-  for (const k of ['repo', 'issueUrl', 'prUrl', 'title'])
-    if (!s[k] || typeof s[k] !== 'string') out.push(k);
-  if (!Array.isArray(s.steps) || s.steps.length !== 5 || s.steps.some((x) => !x || typeof x !== 'string')) out.push('steps (need 5 strings)');
-  return out;
-}
-
-async function storyCard(i, s, H) {
-  const miss = storyProblems(s);
-  const name = `story-${i + 1}`;
-  const L = 13;
-  const W = 1280;
-  if (miss.length) {
-    const msg = `PLACEHOLDER: story ${i + 1} is missing ${miss.join(', ')}`;
-    warnings.push(msg);
-    const c = new Card(name, W, H, L, msg);
-    c.clearAt = 11.4;
-    c.add(`<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.surface}" stroke="${C.accent}" stroke-dasharray="6 6"/>`);
-    c.add(c.text(40, 70, `STORY ${i + 1}: NOT SET`, { size: 26, weight: 700 }));
-    c.add(c.text(40, 110, `Missing in profile/config.json: ${miss.join(', ')}`, { size: 18, fill: C.sec }));
-    await emit(c, msg);
-    return { name, placeholder: true };
+  } else {
+    grid = await sampleFallbackGrid(absFallback, gridSize);
+    portraitSource = "fallback mark";
   }
-  const alt = `${s.repo}, Issue #${s.issueUrl.split('/').pop()} to PR #${s.prUrl.split('/').pop()}: ${s.title}. ` +
-    STORY.labels.map((l, k) => `${l}: ${s.steps[k]}`).join(' ');
-  const c = new Card(name, W, H, L, alt);
-  c.clearAt = 11.4;
-  const issueNo = s.issueUrl.split('/').pop();
-  const prNo = s.prUrl.split('/').pop();
 
-  c.add(`<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.surface}" stroke="${C.border}"/>`);
+  console.log(`PORTRAIT: ${portraitSource}`);
 
-  // header: repo, Issue -> PR, Merged chip
-  const t1 = `Issue #${issueNo}`;
-  const P = STORY.pad;
-  const ax1 = P + t1.length * ADV * 18 + 12;
-  const ax2 = ax1 + 30;
-  c.add(`<g class="${c.anim('rise', 0.1, 0.5)}">` +
-    c.text(P, 56, s.repo, { size: 24, weight: 700 }) +
-    c.text(P, 88, t1, { size: 18, fill: C.sec }) +
-    `<path d="${arrowPath(ax1, ax2, 82, 7)}" fill="none" stroke="${C.accent}" stroke-width="2" stroke-linejoin="round"/>` +
-    c.text(ax2 + 12, 88, `PR #${prNo}`, { size: 18, fill: C.sec }) + `</g>`);
-  const cw = 106;
-  c.add(`<g class="${c.anim('pop', 0.3, 0.4)}"><rect x="${W - P - cw}" y="30" width="${cw}" height="34" rx="8" fill="${C.accent}" fill-opacity=".14" stroke="${C.accent}"/>` +
-    `<circle cx="${W - P - cw + 18}" cy="47" r="4" fill="${C.accent}"/>` +
-    c.text(W - P - cw + 32, 53, 'Merged', { size: 16, weight: 700 }) + `</g>`);
-  c.add(`<line class="${c.anim('fade', 0.3, 0.4)}" x1="${P}" y1="112" x2="${W - P}" y2="112" stroke="${C.border}"/>`);
+  const pitch = 9;
+  const sqSize = 7.2;
+  const gridPx = gridSize * pitch;
+  const x0 = Math.round((width - gridPx) / 2);
+  const y0 = Math.round((height - gridPx) / 2);
+  const center = (gridSize - 1) / 2;
+  const maxDist = Math.hypot(center, center);
+  const buckets = 16;
 
-  // five steps + arrows
-  const labelY = 152;
-  s.steps.forEach((txt, k) => {
-    const x = storyColX(k);
-    const lines = wrapText(txt, storyChars);
-    const t = 0.7 + k * 0.5;
-    c.add(`<g class="${c.anim('rise', t, 0.4)}">` +
-      `<rect x="${x}" y="${labelY - 9}" width="8" height="8" rx="2" fill="${C.accent}"/>` +
-      c.text(x + 18, labelY, STORY.labels[k], { size: 15, weight: 700, fill: C.accent }) +
-      lines.map((ln, j) => c.text(x, labelY + 32 + j * STORY.lh, ln, { size: STORY.size })).join('') + `</g>`);
-    if (k < 4) {
-      const ax = x + 18 + STORY.labels[k].length * ADV * 15 + 12;
-      const bx = storyColX(k + 1) - 8;
-      c.add(`<path class="${c.anim('draw', t + 0.3, 0.35)}" pathLength="1" d="${arrowPath(ax, bx, labelY - 5, 7)}" fill="none" stroke="${C.accent}" stroke-width="2" stroke-linejoin="round"/>`);
+  let kfCss = "";
+  for (let b = 0; b < buckets; b++) {
+    const start = (b * 1.15).toFixed(2);
+    const end = (b * 1.15 + 3.2).toFixed(2);
+    const clearStart = (85 + (buckets - 1 - b) * 0.55).toFixed(2);
+    const clearEnd = (88 + (buckets - 1 - b) * 0.55).toFixed(2);
+    kfCss += `@keyframes pr${b}{0%,${start}%{opacity:0}${end}%,${clearStart}%{opacity:1}${clearEnd}%,100%{opacity:0}}`;
+    kfCss += `.b${b}{animation:pr${b} 12s ease-out infinite;}`;
+  }
+
+  const rects = [];
+  for (let r = 0; r < gridSize; r++) {
+    for (let c = 0; c < gridSize; c++) {
+      const dist = Math.hypot(c - center, r - center);
+      const bucket = Math.min(buckets - 1, Math.floor((dist / maxDist) * buckets));
+      const x = (x0 + c * pitch + 0.9).toFixed(1);
+      const y = (y0 + r * pitch + 0.9).toFixed(1);
+      rects.push(`<rect class="px b${bucket}" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="1.6" fill="${grid[r][c]}"/>`);
     }
-  });
-  await emit(c, alt);
-  return { name, placeholder: false };
-}
-
-// ================================================================ SECTION 4: radar charts
-const RAD = { W: 630, H: 540, CX: 315, CY: 290, R: 176, GAP: 16, LH: 18, TAGLH: 14 };
-
-function splitLabel(s) {
-  if (s.length <= 10 || !s.includes(' ')) return [s];
-  let best = -1, bd = Infinity;
-  [...s].forEach((ch, i) => { if (ch === ' ') { const d = Math.abs(i - s.length / 2); if (d < bd) { bd = d; best = i; } } });
-  return [s.slice(0, best), s.slice(best + 1)];
-}
-
-async function radarCard(key, idx) {
-  const { W, H, CX, CY, R, GAP, LH, TAGLH } = RAD;
-  const data = cfg.radar[key];
-  const axes = Object.keys(data);
-  const n = axes.length;
-  if (n < 6 || n > 10) throw new Error(`radar ${key}: ${n} axes (supported: 6 to 10)`);
-  const title = cfg.radarMeta.titles[key];
-  const secondary = new Set(cfg.radarMeta.secondary);
-  const tags = cfg.radar.tags || {};
-  const L = 12;
-  const stagger = idx * 0.3;
-
-  const vals = axes.map((a) => {
-    const v = data[a];
-    if (v === null || v === undefined) { warnings.push(`SET VALUE: radar.${key}.${a} is null (plotted at the centre)`); return 0; }
-    if (typeof v !== 'number' || v < 1 || v > 5) throw new Error(`radar.${key}.${a} must be null or a number from 1 to 5 (got ${v})`);
-    return v;
-  });
-
-  const alt = `Radar chart ${title}. ` + axes.map((a, i) => `${a}: ${data[a] === null ? 'value not set' : data[a] + ' of 5'}`).join(', ') + '.';
-  const c = new Card(`radar-${idx + 1}`, W, H, L, alt);
-  c.clearAt = 10.2 + stagger;
-  c.clearDur = 0.5;
-
-  const ang = (i) => (2 * Math.PI * i) / n;
-  const pt = (i, rad) => [CX + rad * Math.sin(ang(i)), CY - rad * Math.cos(ang(i))];
-  const poly = (rad) => axes.map((_, i) => pt(i, rad).map(r2).join(',')).join(' ');
-
-  c.defs.push(`<radialGradient id="glow"><stop offset="0" stop-color="${C.accent}" stop-opacity=".12"/><stop offset="1" stop-color="${C.accent}" stop-opacity="0"/></radialGradient>`);
-  c.defs.push(`<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>`);
-  c.extraCss.push(`.gv{transform-box:view-box;transform-origin:${CX}px ${CY}px}`);
-
-  c.add(`<rect width="${W}" height="${H}" fill="${C.bg}"/>`);
-  c.add(`<circle cx="${CX}" cy="${CY + 25}" r="${W * 0.35}" fill="url(#glow)" filter="url(#blur)"/>`);
-  // dividers on the inner edges
-  if (idx % 2 === 0) c.add(`<line x1="${W - 0.5}" y1="0" x2="${W - 0.5}" y2="${H}" stroke="${C.border}" stroke-width="1"/>`);
-  if (idx < 2) c.add(`<line x1="0" y1="${H - 0.5}" x2="${W}" y2="${H - 0.5}" stroke="${C.border}" stroke-width="1"/>`);
-
-  // title
-  c.add(`<g class="${c.anim('fade', stagger, 0.4)}">${c.text(CX, 42, title, { size: 26, fill: C.sec, anchor: 'middle' })}</g>`);
-
-  // rings (polygons), dashed
-  for (let k = 1; k <= 5; k++) {
-    c.add(`<polygon class="${c.anim('fade', stagger + 0.05 + k * 0.06, 0.35)}" points="${poly((R * k) / 5)}" fill="none" stroke="${C.ring}" stroke-width="1" stroke-dasharray="4 4"/>`);
   }
-  // spokes + centre dot
-  c.add(`<g class="${c.anim('fade', stagger + 0.1, 0.4)}">` +
-    axes.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${CX}" y1="${CY}" x2="${r2(x)}" y2="${r2(y)}" stroke="${C.ring}" stroke-width="1" stroke-dasharray="4 4"/>`; }).join('') +
-    `<circle cx="${CX}" cy="${CY}" r="2" fill="#5A5A5A"/></g>`);
 
-  // data polygon
-  const shape = vals.map((v, i) => pt(i, (R * v) / 5).map(r2).join(',')).join(' ');
-  c.add(`<polygon class="${c.anim('grow', stagger + 0.6, 1.2)} gv" points="${shape}" fill="${C.accent}" fill-opacity=".18" stroke="${C.accent}" stroke-width="3" stroke-linejoin="round"/>`);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(config.portrait.alt)}">
+<defs>
+  <radialGradient id="bgGlow" cx="50%" cy="50%" r="36%">
+    <stop offset="0%" stop-color="${T.accent}" stop-opacity="0.10"/>
+    <stop offset="100%" stop-color="${T.bg}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="25%">
+    <stop offset="0%" stop-color="${T.accent}" stop-opacity="0"/>
+    <stop offset="45%" stop-color="${T.accent}" stop-opacity="0.22"/>
+    <stop offset="52%" stop-color="${T.shades[4]}" stop-opacity="0.34"/>
+    <stop offset="60%" stop-color="${T.accent}" stop-opacity="0.18"/>
+    <stop offset="100%" stop-color="${T.accent}" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="gridClip">
+    <rect x="${x0}" y="${y0}" width="${gridPx}" height="${gridPx}" rx="8"/>
+  </clipPath>
+</defs>
+<style>
+${kfCss}
+@keyframes sweepMove{0%,28%{transform:translateX(-220px);opacity:0}32%{opacity:1}54%{opacity:1}58%,100%{transform:translateX(${gridPx + 220}px);opacity:0}}
+.sweep{animation:sweepMove 12s ease-in-out infinite;}
+@media (prefers-reduced-motion: reduce){
+  .px{animation:none!important;opacity:1!important;}
+  .sweep{animation:none!important;opacity:0!important;}
+}
+</style>
+<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" fill="${T.bg}" stroke="${T.border}"/>
+<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="15" fill="url(#bgGlow)"/>
+<g>${rects.join("")}</g>
+<g clip-path="url(#gridClip)">
+  <rect class="sweep" x="${x0}" y="${y0 - 20}" width="180" height="${gridPx + 40}" fill="url(#sweepGrad)"/>
+</g>
+</svg>`;
 
-  // labels, clockwise from the top axis
-  const ringKeepOut = [];
-  axes.forEach((name, i) => {
-    const lines = splitLabel(name);
-    const tag = tags[name];
-    const isSec = secondary.has(name);
-    const hBlock = lines.length * LH + (tag ? TAGLH : 0);
-    const s = Math.sin(ang(i)), co = Math.cos(ang(i));
-    const [px, py] = pt(i, R + GAP);
-    const anchor = Math.abs(s) < 0.2 ? 'middle' : s > 0 ? 'start' : 'end';
-    const top = py + -co * (hBlock / 2) - hBlock / 2;
-    let g = '';
-    lines.forEach((ln, j) => {
-      g += c.text(px, top + j * LH + 13.5, ln, { size: 15, weight: isSec ? 400 : 700, fill: isSec ? C.sec : C.text, anchor });
-    });
-    if (tag) g += c.text(px, top + lines.length * LH + 10.5, tag, { size: 11, fill: C.accent, anchor });
-    c.add(`<g class="${c.anim('fade', stagger + 1.9 + i * 0.06, 0.3)}">${g}</g>`);
-    // keep-out: label boxes (the last 1 + lines (+tag) boxes just pushed) must sit outside the outer ring
-    const count = lines.length + (tag ? 1 : 0);
-    ringKeepOut.push(...c.boxes.slice(-count));
-  });
-  // label boxes must clear the outer ring (circle R circumscribes the polygon)
-  for (const b of ringKeepOut) {
-    const nx = Math.max(b.x0, Math.min(CX, b.x1)), ny = Math.max(b.y0, Math.min(CY, b.y1));
-    if (Math.hypot(nx - CX, ny - CY) < R + 6) problems.push(`RING     ${c.name}: label "${b.label}" touches the outer ring`);
-  }
-  // title must clear the top label
-  await emit(c, alt);
+  return { svg, portraitSource };
 }
 
-// ================================================================ tools row
-async function toolsCard() {
-  const label = cfg.tools.label;
-  const alt = `${label}: ${cfg.tools.chips.join(', ')}`;
-  const c = new Card('tools', 1280, 100, 12, alt);
-  c.add(`<rect width="1280" height="100" fill="${C.bg}"/>`);
-  c.add(`<g class="${c.anim('rise', 0.1, 0.5)}">${c.text(40, 59, label, { size: 22, weight: 700 })}</g>`);
-  let x = 40 + label.length * ADV * 22 + 36;
-  cfg.tools.chips.forEach((chip, i) => {
-    const w = 16 + 10 + 12 + chip.length * ADV * 20 + 18;
-    c.add(`<g class="${c.anim('pop', 0.4 + i * 0.15, 0.4)}"><rect x="${r2(x)}" y="28" width="${r2(w)}" height="44" rx="8" fill="${C.surface}" stroke="${C.border}"/>` +
-      `<circle cx="${r2(x + 21)}" cy="50" r="5" fill="${C.accent}"/>` +
-      c.text(x + 38, 57, chip, { size: 20 }) + `</g>`);
-    x += w + 16;
+async function buildProcessCard() {
+  const width = 1280;
+  const height = 470;
+  const { heading, paragraph, steps, failureBranch, feedbackLoop, alt } = config.process;
+  const paraLines = wrapText(paragraph, 102);
+
+  const boxW = 154;
+  const boxH = 66;
+  const gap = 52;
+  const startX = 48;
+  const boxY = 216;
+  const boxCy = boxY + boxH / 2;
+
+  const nodes = steps.map((label, i) => {
+    const x = startX + i * (boxW + gap);
+    return { label, index: i, num: String(i + 1).padStart(2, "0"), x, cx: x + boxW / 2, right: x + boxW };
   });
-  return emit(c, alt);
+
+  const findNode = (name) => nodes.find((n) => n.label === name);
+  const nFailFrom = findNode(failureBranch.from);
+  const nFailTo = findNode(failureBranch.to);
+  const nLearnFrom = findNode(feedbackLoop.from);
+  const nLearnTo = findNode(feedbackLoop.to);
+
+  const failY = 344;
+  const failPath = `M ${nFailFrom.cx} ${boxY + boxH} L ${nFailFrom.cx} ${failY - 10} Q ${nFailFrom.cx} ${failY} ${nFailFrom.cx - 10} ${failY} L ${nFailTo.cx + 10} ${failY} Q ${nFailTo.cx} ${failY} ${nFailTo.cx} ${failY - 10} L ${nFailTo.cx} ${boxY + boxH + 8}`;
+  const failMidX = (nFailFrom.cx + nFailTo.cx) / 2;
+
+  const learnY = 408;
+  const learnPath = `M ${nLearnFrom.cx} ${boxY + boxH} L ${nLearnFrom.cx} ${learnY - 10} Q ${nLearnFrom.cx} ${learnY} ${nLearnFrom.cx - 10} ${learnY} L ${nLearnTo.cx + 10} ${learnY} Q ${nLearnTo.cx} ${learnY} ${nLearnTo.cx} ${learnY - 10} L ${nLearnTo.cx} ${boxY + boxH + 8}`;
+  const learnMidX = (nLearnFrom.cx + nLearnTo.cx) / 2;
+  const learnLen = Math.round((learnY - (boxY + boxH)) * 2 + (nLearnFrom.cx - nLearnTo.cx) + 40);
+
+  const textUsed = [heading, ...paraLines, ...nodes.map((n) => n.num + n.label), failureBranch.label, feedbackLoop.label].join(" ");
+  const fontCss = await buildFontFaceCss(textUsed, [400, 700]);
+
+  let animCss = squareUnderlineCss(10, "psq", 1.5, 0.55);
+  nodes.forEach((_, i) => {
+    const s = (5 + i * 3.0).toFixed(2);
+    const e = (8 + i * 3.0).toFixed(2);
+    animCss += `@keyframes nd${i}{0%,${s}%{opacity:0;transform:translateY(6px)}${e}%,86%{opacity:1;transform:translateY(0)}93%,100%{opacity:0;transform:translateY(0)}}`;
+    animCss += `.nd-${i}{animation:nd${i} 12s ease-out infinite;}`;
+  });
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const s = (7 + i * 3.0).toFixed(2);
+    const e = (10 + i * 3.0).toFixed(2);
+    animCss += `@keyframes ar${i}{0%,${s}%{stroke-dashoffset:48;opacity:0}${(Number(s) + 0.5).toFixed(2)}%{opacity:1}${e}%,86%{stroke-dashoffset:0;opacity:1}93%,100%{stroke-dashoffset:0;opacity:0}}`;
+    animCss += `.ar-${i}{stroke-dasharray:48;stroke-dashoffset:48;animation:ar${i} 12s ease-out infinite;}`;
+    animCss += `@keyframes ah${i}{0%,${(Number(e) - 0.5).toFixed(2)}%{opacity:0}${e}%,86%{opacity:1}93%,100%{opacity:0}}`;
+    animCss += `.ah-${i}{animation:ah${i} 12s ease-out infinite;}`;
+  }
+
+  animCss += `
+    @keyframes failAnim{0%,20%{opacity:0}24%{opacity:1;stroke-width:2}29%{opacity:0.35;stroke-width:2}33%{opacity:1;stroke-width:3.2}38%,86%{opacity:1;stroke-width:2}93%,100%{opacity:0}}
+    .fail-line{animation:failAnim 12s ease-in-out infinite;}
+    @keyframes failLabelAnim{0%,22%{opacity:0}26%,86%{opacity:1}93%,100%{opacity:0}}
+    .fail-meta{animation:failLabelAnim 12s ease-out infinite;}
+    @keyframes learnLineAnim{0%,24%{stroke-dashoffset:${learnLen};opacity:0}25%{opacity:1}34%,86%{stroke-dashoffset:0;opacity:1}93%,100%{stroke-dashoffset:0;opacity:0}}
+    .learn-line{stroke-dasharray:${learnLen};stroke-dashoffset:${learnLen};animation:learnLineAnim 12s ease-out infinite;}
+    @keyframes learnMetaAnim{0%,32%{opacity:0}36%,86%{opacity:1}93%,100%{opacity:0}}
+    .learn-meta{animation:learnMetaAnim 12s ease-out infinite;}
+  `;
+
+  let arrowsSvg = "";
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const x1 = nodes[i].right + 6;
+    const x2 = nodes[i + 1].x - 10;
+    arrowsSvg += `<line class="ar-${i}" x1="${x1}" y1="${boxCy}" x2="${x2}" y2="${boxCy}" stroke="${T.accent}" stroke-width="2" stroke-linecap="round"/>`;
+    arrowsSvg += `<polygon class="ah-${i}" points="${x2 + 6},${boxCy} ${x2 - 2},${boxCy - 4.5} ${x2 - 2},${boxCy + 4.5}" fill="${T.accent}"/>`;
+  }
+
+  const nodesSvg = nodes
+    .map(
+      (n) => `<g class="nd-${n.index}">
+  <rect x="${n.x}" y="${boxY}" width="${boxW}" height="${boxH}" rx="10" fill="${T.bg}" stroke="${T.border}" stroke-width="1.2"/>
+  <rect x="${n.x + 12}" y="${boxY + 12}" width="6" height="6" rx="1.5" fill="${T.accent}"/>
+  <text x="${n.x + 24}" y="${boxY + 19}" fill="${T.secondary}" font-size="11" font-weight="400">${n.num}</text>
+  <text x="${n.cx}" y="${boxY + 46}" text-anchor="middle" fill="${T.text}" font-size="15" font-weight="700">${esc(n.label)}</text>
+</g>`
+    )
+    .join("\n");
+
+  const paraSvg = paraLines
+    .map((line, idx) => `<text x="48" y="${114 + idx * 24}" fill="${T.secondary}" font-size="14" font-weight="400">${esc(line)}</text>`)
+    .join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(alt)}">
+<style>
+${fontCss}
+text{font-family:'JetBrains Mono',monospace;}
+${animCss}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;}}
+</style>
+<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" fill="${T.surface}" stroke="${T.border}"/>
+<text x="48" y="58" fill="${T.text}" font-size="28" font-weight="700">${esc(heading)}</text>
+${squareUnderlineSvg(48, 70, 10, "psq")}
+${paraSvg}
+${arrowsSvg}
+${nodesSvg}
+<path class="fail-line" d="${failPath}" fill="none" stroke="${T.accent}" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<g class="fail-meta">
+  <polygon points="${nFailTo.cx},${boxY + boxH + 1} ${nFailTo.cx - 4.5},${boxY + boxH + 10} ${nFailTo.cx + 4.5},${boxY + boxH + 10}" fill="${T.accent}"/>
+  <rect x="${failMidX - 36}" y="${failY - 12}" width="72" height="24" rx="6" fill="${T.surface}" stroke="${T.accent}" stroke-width="1.2"/>
+  <text x="${failMidX}" y="${failY + 4}" text-anchor="middle" fill="${T.text}" font-size="12" font-weight="700">${esc(failureBranch.label)}</text>
+</g>
+<path class="learn-line" d="${learnPath}" fill="none" stroke="${T.shades[2]}" stroke-width="1.8" stroke-linecap="round"/>
+<g class="learn-meta">
+  <polygon points="${nLearnTo.cx},${boxY + boxH + 1} ${nLearnTo.cx - 4.5},${boxY + boxH + 10} ${nLearnTo.cx + 4.5},${boxY + boxH + 10}" fill="${T.accent}"/>
+  <rect x="${learnMidX - 36}" y="${learnY - 12}" width="72" height="24" rx="6" fill="${T.surface}" stroke="${T.shades[2]}" stroke-width="1.2"/>
+  <text x="${learnMidX}" y="${learnY + 4}" text-anchor="middle" fill="${T.text}" font-size="12" font-weight="700">${esc(feedbackLoop.label)}</text>
+</g>
+</svg>`;
 }
 
-// ================================================================ build
-await fs.mkdir(CARD_DIR, { recursive: true });
-for (const f of await fs.readdir(CARD_DIR)) if (f.endsWith('.svg')) await fs.unlink(path.join(CARD_DIR, f));
+async function buildOpenSourceCard() {
+  const width = 1280;
+  const height = 356;
+  const { heading, paragraph, milestones, storiesSubheading, alt } = config.openSource;
+  const paraLines = wrapText(paragraph, 98);
 
-const source = await portraitCard();
-await headingCard('process-heading', cfg.process.heading, cfg.process.paragraph, `${cfg.process.heading} ${cfg.process.paragraph}`);
-await processDiagram();
-await headingCard('open-source-heading', cfg.openSource.heading, cfg.openSource.paragraph, `${cfg.openSource.heading} ${cfg.openSource.paragraph}`);
-for (const [i, m] of cfg.openSource.milestones.entries()) await milestoneCard(i, m);
-await subHeadingCard('stories-heading', cfg.openSource.storiesHeading);
+  const textUsed = [heading, ...paraLines, ...milestones.flatMap((m) => [m.title, m.detail]), storiesSubheading].join(" ");
+  const fontCss = await buildFontFaceCss(textUsed, [400, 700]);
 
-// all story cards share one height (tallest wins)
-const maxLines = Math.max(
-  1,
-  ...cfg.stories.filter((s) => !storyProblems(s).length).flatMap((s) => s.steps.map((t) => wrapText(t, storyChars).length)),
-);
-const STORY_H = 152 + 32 + (maxLines - 1) * STORY.lh + 34;
-const storyInfo = [];
-for (const [i, s] of cfg.stories.entries()) storyInfo.push(await storyCard(i, s, STORY_H));
+  let animCss = squareUnderlineCss(10, "osq", 1.5, 0.55);
+  milestones.forEach((_, i) => {
+    const s = (7 + i * 4.0).toFixed(2);
+    const e = (11 + i * 4.0).toFixed(2);
+    animCss += `@keyframes ms${i}{0%,${s}%{opacity:0;transform:translateY(8px)}${e}%,86%{opacity:1;transform:translateY(0)}93%,100%{opacity:0;transform:translateY(0)}}`;
+    animCss += `.ms-${i}{animation:ms${i} 12s ease-out infinite;}`;
+  });
+  animCss += `@keyframes subAnim{0%,19%{opacity:0}24%,86%{opacity:1}93%,100%{opacity:0}}.sub-head{animation:subAnim 12s ease-out infinite;}`;
 
-await headingCard('areas-heading', cfg.areas.heading, null, cfg.areas.heading);
-const radarKeys = ['frontend', 'backend', 'cloud', 'ai'];
-for (const [i, k] of radarKeys.entries()) await radarCard(k, i);
-await toolsCard();
+  const cardW = 380, cardGap = 22, cardY = 176, cardH = 98;
+  const milestonesSvg = milestones
+    .map((m, i) => {
+      const x = 48 + i * (cardW + cardGap);
+      return `<g class="ms-${i}">
+  <rect x="${x}" y="${cardY}" width="${cardW}" height="${cardH}" rx="12" fill="${T.bg}" stroke="${T.border}"/>
+  <rect x="${x + 20}" y="${cardY + 20}" width="7" height="7" rx="1.5" fill="${T.accent}"/>
+  <rect x="${x + 31}" y="${cardY + 20}" width="7" height="7" rx="1.5" fill="${T.shades[2]}"/>
+  <text x="${x + 20}" y="${cardY + 52}" fill="${T.text}" font-size="16" font-weight="700">${esc(m.title)}</text>
+  <text x="${x + 20}" y="${cardY + 76}" fill="${T.secondary}" font-size="13" font-weight="400">${esc(m.detail)}</text>
+</g>`;
+    })
+    .join("\n");
 
-// ---------------------------------------------------------------- README
-const alt = (name) => esc(registry.find((r) => r.name === name).alt);
-const img = (name, w = '100%') => `<img src="profile/cards/${name}.svg" width="${w}" alt="${alt(name)}">`;
-const md = [];
-md.push(img('portrait'));
-md.push(img('process-heading'));
-md.push(img('process-diagram'));
-md.push(img('open-source-heading'));
-md.push(`<p align="center">\n${cfg.openSource.milestones.map((_, i) => img(`milestone-${i + 1}`, '32%')).join('\n')}\n</p>`);
-md.push(img('stories-heading'));
-cfg.stories.forEach((s, i) => {
-  const info = storyInfo[i];
-  if (info.placeholder) {
-    md.push(img(`story-${i + 1}`));
-    return;
+  const paraSvg = paraLines
+    .map((line, idx) => `<text x="48" y="${112 + idx * 23}" fill="${T.secondary}" font-size="14" font-weight="400">${esc(line)}</text>`)
+    .join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(alt)}">
+<style>
+${fontCss}
+text{font-family:'JetBrains Mono',monospace;}
+${animCss}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;transform:none!important;}}
+</style>
+<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" fill="${T.surface}" stroke="${T.border}"/>
+<text x="48" y="56" fill="${T.text}" font-size="28" font-weight="700">${esc(heading)}</text>
+${squareUnderlineSvg(48, 68, 10, "osq")}
+${paraSvg}
+${milestonesSvg}
+<g class="sub-head">
+  <rect x="48" y="311" width="8" height="8" rx="2" fill="${T.accent}"/>
+  <text x="66" y="321" fill="${T.text}" font-size="18" font-weight="700">${esc(storiesSubheading)}</text>
+</g>
+</svg>`;
+}
+
+const STORY_LABELS = ["Problem", "Investigation", "Implementation", "Review", "Outcome"];
+
+async function buildStoryCard(story, index) {
+  const width = 1280;
+  const height = 320;
+  const issueNum = extractTrailingNumber(story?.issueUrl);
+  const prNum = extractTrailingNumber(story?.prUrl);
+  const stepsOk = Array.isArray(story?.steps) && story.steps.length === 5 && story.steps.every((s) => typeof s === "string" && s.trim().length > 0);
+  const valid = Boolean(story?.repo && story?.title && issueNum && prNum && stepsOk);
+
+  if (!valid) {
+    const warnTitle = `PLACEHOLDER STORY CARD #${index + 1}`;
+    const warnDetail = "Missing repo, issueUrl, prUrl, title, or one of the 5 steps in profile/config.json.";
+    const fontCss = await buildFontFaceCss(warnTitle + warnDetail, [400, 700]);
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(warnTitle)}">
+<style>${fontCss} text{font-family:'JetBrains Mono',monospace;}</style>
+<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="16" fill="${T.surface}" stroke="${T.accent}" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="640" y="148" text-anchor="middle" fill="${T.accent}" font-size="20" font-weight="700">${esc(warnTitle)}</text>
+<text x="640" y="182" text-anchor="middle" fill="${T.secondary}" font-size="14">${esc(warnDetail)}</text>
+</svg>`;
   }
-  md.push(`<a href="${s.prUrl}">${img(`story-${i + 1}`)}</a>`);
-  md.push(`[Issue #${s.issueUrl.split('/').pop()}](${s.issueUrl}) · [PR #${s.prUrl.split('/').pop()}](${s.prUrl})`);
+
+  const refText = `Issue #${issueNum} -> PR #${prNum}`;
+  const wrappedSteps = story.steps.map((s) => wrapText(s, 26));
+  const textUsed = [story.repo, refText, story.title, "Merged", ...STORY_LABELS, ...wrappedSteps.flat()].join(" ");
+  const fontCss = await buildFontFaceCss(textUsed, [400, 700]);
+
+  const boxW = 224, boxH = 180, arrowGap = 22, startX = 36, boxY = 108, arrowY = boxY + boxH / 2;
+
+  let animCss = `@keyframes stHead{0%,1%{opacity:0}5%,87%{opacity:1}94%,100%{opacity:0}}.st-head{animation:stHead 12s ease-out infinite;}`;
+  for (let i = 0; i < 5; i++) {
+    const s = (4 + i * 4.2).toFixed(2);
+    const e = (8 + i * 4.2).toFixed(2);
+    animCss += `@keyframes stBox${i}{0%,${s}%{opacity:0;transform:translateY(6px)}${e}%,87%{opacity:1;transform:translateY(0)}94%,100%{opacity:0;transform:translateY(0)}}`;
+    animCss += `.st-box-${i}{animation:stBox${i} 12s ease-out infinite;}`;
+  }
+  for (let i = 0; i < 4; i++) {
+    const s = (7 + i * 4.2).toFixed(2);
+    const e = (10 + i * 4.2).toFixed(2);
+    animCss += `@keyframes stArr${i}{0%,${s}%{stroke-dashoffset:18;opacity:0}${(Number(s) + 0.5).toFixed(2)}%{opacity:1}${e}%,87%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}`;
+    animCss += `.st-arr-${i}{stroke-dasharray:18;stroke-dashoffset:18;animation:stArr${i} 12s ease-out infinite;}`;
+    animCss += `@keyframes stAh${i}{0%,${(Number(e) - 0.5).toFixed(2)}%{opacity:0}${e}%,87%{opacity:1}94%,100%{opacity:0}}`;
+    animCss += `.st-ah-${i}{animation:stAh${i} 12s ease-out infinite;}`;
+  }
+
+  let boxesSvg = "";
+  let arrowsSvg = "";
+  for (let i = 0; i < 5; i++) {
+    const x = startX + i * (boxW + arrowGap);
+    const linesSvg = wrappedSteps[i]
+      .map((line, li) => `<text x="${x + 14}" y="${boxY + 60 + li * 19}" fill="${T.text}" font-size="11.5" font-weight="400">${esc(line)}</text>`)
+      .join("");
+    boxesSvg += `<g class="st-box-${i}">
+  <rect x="${x}" y="${boxY}" width="${boxW}" height="${boxH}" rx="10" fill="${T.bg}" stroke="${T.border}"/>
+  <text x="${x + 14}" y="${boxY + 26}" fill="${T.accent}" font-size="12" font-weight="700">${STORY_LABELS[i]}</text>
+  <rect x="${x + 14}" y="${boxY + 35}" width="24" height="2" rx="1" fill="${T.accent}"/>
+  ${linesSvg}
+</g>\n`;
+    if (i < 4) {
+      const x1 = x + boxW + 3;
+      const x2 = x + boxW + arrowGap - 7;
+      arrowsSvg += `<line class="st-arr-${i}" x1="${x1}" y1="${arrowY}" x2="${x2}" y2="${arrowY}" stroke="${T.accent}" stroke-width="1.8" stroke-linecap="round"/>`;
+      arrowsSvg += `<polygon class="st-ah-${i}" points="${x2 + 5},${arrowY} ${x2 - 1.5},${arrowY - 4} ${x2 - 1.5},${arrowY + 4}" fill="${T.accent}"/>`;
+    }
+  }
+
+  const refX = Math.round(36 + story.repo.length * 10.8 + 18);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(`${story.repo} ${refText}: ${story.title}`)}">
+<style>
+${fontCss}
+text{font-family:'JetBrains Mono',monospace;}
+${animCss}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;}}
+</style>
+<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" fill="${T.surface}" stroke="${T.border}"/>
+<g class="st-head">
+  <text x="36" y="42" fill="${T.text}" font-size="18" font-weight="700">${esc(story.repo)}</text>
+  <text x="${refX}" y="42" fill="${T.secondary}" font-size="14" font-weight="400">${esc(refText)}</text>
+  <text x="36" y="68" fill="${T.secondary}" font-size="13.5" font-weight="400">${esc(story.title)}</text>
+  <rect x="1146" y="23" width="98" height="28" rx="14" fill="${T.shades[1]}" stroke="${T.accent}" stroke-width="1.2"/>
+  <circle cx="1164" cy="37" r="3.5" fill="${T.accent}"/>
+  <text x="1176" y="41.5" fill="${T.text}" font-size="12" font-weight="700">Merged</text>
+  <line x1="36" y1="88" x2="1244" y2="88" stroke="${T.border}" stroke-width="1"/>
+</g>
+${arrowsSvg}
+${boxesSvg}
+</svg>`;
+}
+
+async function buildSkillsHeadingCard() {
+  const width = 1280, height = 104;
+  const { title, alt } = config.skillsHeading;
+  const fontCss = await buildFontFaceCss(title, [700]);
+  const animCss = squareUnderlineCss(10, "skq", 1.5, 0.55);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(alt)}">
+<style>
+${fontCss}
+text{font-family:'JetBrains Mono',monospace;}
+${animCss}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;transform:none!important;}}
+</style>
+<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" fill="${T.surface}" stroke="${T.border}"/>
+<text x="48" y="56" fill="${T.text}" font-size="28" font-weight="700">${esc(title)}</text>
+${squareUnderlineSvg(48, 70, 10, "skq")}
+</svg>`;
+}
+
+const RADAR_WRAP_MAP = {
+  "Microsoft Azure": ["Microsoft", "Azure"],
+  "Microsoft Fabric": ["Microsoft", "Fabric"],
+  "Microsoft Foundry": ["Microsoft", "Foundry"],
+  "Copilot Studio": ["Copilot", "Studio"],
+  "Generative AI": ["Generative", "AI"],
+  "Semantic Search": ["Semantic", "Search"],
+};
+
+async function buildRadarCard(chartMeta, chartIndex) {
+  const width = 630, height = 540, cx = 315, cy = 304, R = 142, labelR = R + 24;
+  const skillObj = config.radar[chartMeta.key] || {};
+  const skills = Object.keys(skillObj);
+  const N = skills.length;
+  const secondarySet = new Set(config.radar.secondary || []);
+  const tagsMap = config.radar.tags || {};
+
+  const values = skills.map((skill) => {
+    const raw = skillObj[skill];
+    if (raw === null || raw === undefined) {
+      console.warn(`SET VALUE: radar.${chartMeta.key}["${skill}"] is null -> plotted at centre`);
+      return 0;
+    }
+    const num = Number(raw);
+    if (!Number.isFinite(num) || num < 0 || num > 5) {
+      console.warn(`SET VALUE: radar.${chartMeta.key}["${skill}"] (${raw}) out of 1..5 -> plotted at centre`);
+      return 0;
+    }
+    return num;
+  });
+
+  const angles = skills.map((_, i) => -Math.PI / 2 + (i * 2 * Math.PI) / N);
+
+  const ringsSvg = [1, 2, 3, 4, 5]
+    .map((level) => {
+      const r = (R * level) / 5;
+      const pts = angles.map((a) => `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`).join(" ");
+      return `<polygon points="${pts}" fill="none" stroke="#2A2A2A" stroke-width="1" stroke-dasharray="4 4"/>`;
+    })
+    .join("\n");
+
+  const spokesSvg = angles
+    .map((a) => `<line x1="${cx}" y1="${cy}" x2="${(cx + R * Math.cos(a)).toFixed(1)}" y2="${(cy + R * Math.sin(a)).toFixed(1)}" stroke="#2A2A2A" stroke-width="1" stroke-dasharray="4 4"/>`)
+    .join("\n");
+
+  const dataPts = angles
+    .map((a, i) => {
+      const r = (R * values[i]) / 5;
+      return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+    })
+    .join(" ");
+
+  const labelTextPieces = [chartMeta.title];
+  const labelsSvg = skills
+    .map((skill, i) => {
+      const a = angles[i], cosA = Math.cos(a), sinA = Math.sin(a);
+      const lines = RADAR_WRAP_MAP[skill] || [skill];
+      const tag = tagsMap[skill] || null;
+      const isSecondary = secondarySet.has(skill);
+      labelTextPieces.push(...lines);
+      if (tag) labelTextPieces.push(tag);
+
+      let anchor = "middle";
+      if (cosA < -0.15) anchor = "end";
+      else if (cosA > 0.15) anchor = "start";
+
+      const lx = cx + labelR * cosA;
+      let ly = cy + labelR * sinA;
+      const totalLines = lines.length + (tag ? 1 : 0);
+      if (sinA < -0.85) ly = cy - R - 20 - (totalLines - 1) * 17;
+      else if (sinA > 0.85) ly = cy + R + 28;
+      else ly = ly - ((totalLines - 1) * 16) / 2 + 5;
+
+      const fill = isSecondary ? T.secondary : T.text;
+      const weight = isSecondary ? 400 : 700;
+      const tspans = lines.map((ln, li) => `<tspan x="${lx.toFixed(1)}" dy="${li === 0 ? 0 : 17}">${esc(ln)}</tspan>`).join("");
+      const tagSvg = tag ? `<text x="${lx.toFixed(1)}" y="${(ly + lines.length * 17 - 1).toFixed(1)}" text-anchor="${anchor}" fill="${T.accent}" font-size="11" font-weight="400">${esc(tag)}</text>` : "";
+
+      return `<g class="rl-${i}">
+  <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" fill="${fill}" font-size="14.5" font-weight="${weight}">${tspans}</text>
+  ${tagSvg}
+</g>`;
+    })
+    .join("\n");
+
+  const fontCss = await buildFontFaceCss(labelTextPieces.join(" "), [400, 700]);
+
+  const shift = chartIndex * 2.5;
+  const gridS = (0 + shift).toFixed(2), gridE = (5.5 + shift).toFixed(2);
+  const polyS = (5 + shift).toFixed(2), polyE = (15 + shift).toFixed(2);
+  const holdEnd = (85 + shift * 0.3).toFixed(2), fadeEnd = (93 + shift * 0.3).toFixed(2);
+
+  let labelAnimCss = "";
+  for (let i = 0; i < N; i++) {
+    const ls = (14 + shift + i * 0.5).toFixed(2);
+    const le = (17 + shift + i * 0.5).toFixed(2);
+    labelAnimCss += `@keyframes rlk${i}{0%,${ls}%{opacity:0}${le}%,${holdEnd}%{opacity:1}${fadeEnd}%,100%{opacity:0}}`;
+    labelAnimCss += `.rl-${i}{animation:rlk${i} 12s ease-out infinite;}`;
+  }
+
+  const isLeft = chartIndex % 2 === 0;
+  const isTop = chartIndex < 2;
+  const vDivider = isLeft
+    ? `<line x1="${width - 0.5}" y1="20" x2="${width - 0.5}" y2="${height - 20}" stroke="${T.border}" stroke-width="1"/>`
+    : `<line x1="0.5" y1="20" x2="0.5" y2="${height - 20}" stroke="${T.border}" stroke-width="1"/>`;
+  const hDivider = isTop
+    ? `<line x1="20" y1="${height - 0.5}" x2="${width - 20}" y2="${height - 0.5}" stroke="${T.border}" stroke-width="1"/>`
+    : `<line x1="20" y1="0.5" x2="${width - 20}" y2="0.5" stroke="${T.border}" stroke-width="1"/>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(`${chartMeta.title} radar chart`)}">
+<defs>
+  <radialGradient id="glow${chartIndex}" cx="50%" cy="54%" r="50%">
+    <stop offset="0%" stop-color="${T.accent}" stop-opacity="0.12"/>
+    <stop offset="60%" stop-color="${T.accent}" stop-opacity="0.04"/>
+    <stop offset="100%" stop-color="${T.accent}" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="blur${chartIndex}" x="-20%" y="-20%" width="140%" height="140%">
+    <feGaussianBlur stdDeviation="24"/>
+  </filter>
+</defs>
+<style>
+${fontCss}
+text{font-family:'JetBrains Mono',monospace;}
+@keyframes gridFade{0%,${gridS}%{opacity:0}${gridE}%,${holdEnd}%{opacity:1}${fadeEnd}%,100%{opacity:0}}
+.radar-grid{animation:gridFade 12s ease-out infinite;}
+@keyframes polyGrow{0%,${polyS}%{opacity:0;transform:scale(0)}${(Number(polyS) + 1).toFixed(2)}%{opacity:1}${polyE}%,${holdEnd}%{opacity:1;transform:scale(1)}${fadeEnd}%,100%{opacity:0;transform:scale(0.85)}}
+.radar-poly{transform-origin:${cx}px ${cy}px;animation:polyGrow 12s cubic-bezier(0.16,1,0.3,1) infinite;}
+${labelAnimCss}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;transform:scale(1)!important;}}
+</style>
+<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12" fill="${T.surface}" stroke="${T.border}"/>
+<ellipse cx="${cx}" cy="${cy + 20}" rx="220" ry="175" fill="url(#glow${chartIndex})" filter="url(#blur${chartIndex})"/>
+<text x="${cx}" y="52" text-anchor="middle" fill="${T.secondary}" font-size="25" font-weight="400">${esc(chartMeta.title)}</text>
+<g class="radar-grid">
+  ${ringsSvg}
+  ${spokesSvg}
+  <circle cx="${cx}" cy="${cy}" r="2" fill="#5A5A5A"/>
+</g>
+<polygon class="radar-poly" points="${dataPts}" fill="${T.accent}" fill-opacity="0.18" stroke="${T.accent}" stroke-width="3" stroke-linejoin="round"/>
+${labelsSvg}
+${vDivider}
+${hDivider}
+</svg>`;
+}
+
+async function buildDevToolsCard() {
+  const width = 1280, height = 88;
+  const { label, items, alt } = config.developerTools;
+  const fontCss = await buildFontFaceCss([label, ...items].join(" "), [400, 700]);
+
+  let cursorX = 224;
+  const chipsSvg = items
+    .map((item, i) => {
+      const chipW = Math.max(146, Math.round(item.length * 9.2 + 52));
+      const x = cursorX;
+      cursorX += chipW + 16;
+      return `<g class="dt-${i}">
+  <rect x="${x}" y="24" width="${chipW}" height="40" rx="20" fill="${T.bg}" stroke="${T.border}" stroke-width="1.2"/>
+  <circle cx="${x + 22}" cy="44" r="4" fill="${T.accent}"/>
+  <text x="${x + 36}" y="49" fill="${T.text}" font-size="14" font-weight="700">${esc(item)}</text>
+</g>`;
+    })
+    .join("\n");
+
+  let animCss = `@keyframes dtLbl{0%,2%{opacity:0}8%,87%{opacity:1}94%,100%{opacity:0}}.dt-lbl{animation:dtLbl 12s ease-out infinite;}`;
+  items.forEach((_, i) => {
+    const s = (8 + i * 3.5).toFixed(2), e = (13 + i * 3.5).toFixed(2);
+    animCss += `@keyframes dtc${i}{0%,${s}%{opacity:0;transform:translateX(-6px)}${e}%,87%{opacity:1;transform:translateX(0)}94%,100%{opacity:0;transform:translateX(0)}}`;
+    animCss += `.dt-${i}{animation:dtc${i} 12s ease-out infinite;}`;
+  });
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(alt)}">
+<style>
+${fontCss}
+text{font-family:'JetBrains Mono',monospace;}
+${animCss}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important;transform:none!important;}}
+</style>
+<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="16" fill="${T.surface}" stroke="${T.border}"/>
+<text class="dt-lbl" x="48" y="49" fill="${T.secondary}" font-size="15" font-weight="400">${esc(label)}</text>
+${chipsSvg}
+</svg>`;
+}
+
+function buildReadmeMarkdown() {
+  const lines = [];
+  lines.push(`<p><img src="profile/cards/01-portrait.svg" width="100%" alt="${esc(config.portrait.alt)}" /></p>`);
+  lines.push("");
+  lines.push(`<p><img src="profile/cards/02-process.svg" width="100%" alt="${esc(config.process.alt)}" /></p>`);
+  lines.push("");
+  lines.push(`<p><img src="profile/cards/03-opensource.svg" width="100%" alt="${esc(config.openSource.alt)}" /></p>`);
+  lines.push("");
+  config.stories.forEach((story, idx) => {
+    const file = `profile/cards/0${idx + 4}-story-${idx + 1}.svg`;
+    const issueNum = extractTrailingNumber(story.issueUrl);
+    const prNum = extractTrailingNumber(story.prUrl);
+    const alt = `${story.repo} Issue #${issueNum} to PR #${prNum}: ${story.title}`;
+    lines.push(`<p><a href="${story.prUrl}"><img src="${file}" width="100%" alt="${esc(alt)}" /></a></p>`);
+    lines.push("");
+    lines.push(`[Issue #${issueNum}](${story.issueUrl}) · [PR #${prNum}](${story.prUrl})`);
+    lines.push("");
+  });
+  lines.push(`<p><img src="profile/cards/07-skills-heading.svg" width="100%" alt="${esc(config.skillsHeading.alt)}" /></p>`);
+  lines.push("");
+  const [c1, c2, c3, c4] = config.radar.charts;
+  lines.push(`<p><img src="profile/cards/${c1.file}" width="49%" alt="${esc(c1.title)}" /><img src="profile/cards/${c2.file}" width="49%" alt="${esc(c2.title)}" /></p>`);
+  lines.push("");
+  lines.push(`<p><img src="profile/cards/${c3.file}" width="49%" alt="${esc(c3.title)}" /><img src="profile/cards/${c4.file}" width="49%" alt="${esc(c4.title)}" /></p>`);
+  lines.push("");
+  lines.push(`<p><img src="profile/cards/12-dev-tools.svg" width="100%" alt="${esc(config.developerTools.alt)}" /></p>`);
+  lines.push("");
+  lines.push(config.closingNote);
+  lines.push("");
+  return lines.join("\n");
+}
+
+function buildPreviewHtml() {
+  const storyBlocks = config.stories
+    .map((story, idx) => {
+      const file = `profile/cards/0${idx + 4}-story-${idx + 1}.svg`;
+      const issueNum = extractTrailingNumber(story.issueUrl);
+      const prNum = extractTrailingNumber(story.prUrl);
+      return `<p><a href="${story.prUrl}" target="_blank" rel="noreferrer"><img src="${file}" width="100%" alt="${esc(story.repo)}"/></a></p>
+<p class="story-links"><a href="${story.issueUrl}" target="_blank" rel="noreferrer">Issue #${issueNum}</a> &middot; <a href="${story.prUrl}" target="_blank" rel="noreferrer">PR #${prNum}</a></p>`;
+    })
+    .join("\n");
+  const [c1, c2, c3, c4] = config.radar.charts;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GitHub Profile README Preview</title>
+<style>
+  body { margin: 0; padding: 32px 16px 64px; background: #0D1117; color: #E6EDF3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; border: 1px solid #30363D; border-radius: 6px; padding: 32px; background: #0D1117; }
+  p { margin: 0 0 14px; }
+  img { display: inline-block; vertical-align: top; }
+  .pair { display: flex; justify-content: space-between; gap: 2%; }
+  .pair img { width: 49%; }
+  .story-links { font-size: 14px; margin: -6px 0 18px; }
+  .story-links a { color: #58A6FF; text-decoration: none; }
+  .story-links a:hover { text-decoration: underline; }
+  .closing { font-size: 16px; line-height: 1.6; color: #E6EDF3; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <p><img src="profile/cards/01-portrait.svg" width="100%" alt="${esc(config.portrait.alt)}" /></p>
+  <p><img src="profile/cards/02-process.svg" width="100%" alt="${esc(config.process.alt)}" /></p>
+  <p><img src="profile/cards/03-opensource.svg" width="100%" alt="${esc(config.openSource.alt)}" /></p>
+  ${storyBlocks}
+  <p><img src="profile/cards/07-skills-heading.svg" width="100%" alt="${esc(config.skillsHeading.alt)}" /></p>
+  <p class="pair"><img src="profile/cards/${c1.file}" width="49%" alt="${esc(c1.title)}" /><img src="profile/cards/${c2.file}" width="49%" alt="${esc(c2.title)}" /></p>
+  <p class="pair"><img src="profile/cards/${c3.file}" width="49%" alt="${esc(c3.title)}" /><img src="profile/cards/${c4.file}" width="49%" alt="${esc(c4.title)}" /></p>
+  <p><img src="profile/cards/12-dev-tools.svg" width="100%" alt="${esc(config.developerTools.alt)}" /></p>
+  <p class="closing">${esc(config.closingNote)}</p>
+</main>
+</body>
+</html>
+`;
+}
+
+function validateOutputs(cardMap, readme) {
+  const errors = [];
+  for (const [name, svg] of Object.entries(cardMap)) {
+    if (!svg.trim().startsWith("<svg") || !svg.trim().endsWith("</svg>")) errors.push(`${name}: missing root <svg> tags`);
+    if (/<script\b/i.test(svg)) errors.push(`${name}: contains forbidden <script>`);
+    if (/:hover\b/i.test(svg)) errors.push(`${name}: contains forbidden :hover`);
+    if (/@import\b|https?:\/\//i.test(svg.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, ""))) errors.push(`${name}: contains external URL reference`);
+    if (!svg.includes("prefers-reduced-motion")) errors.push(`${name}: missing prefers-reduced-motion rule`);
+  }
+  for (const story of config.stories) {
+    if (!readme.includes(story.issueUrl)) errors.push(`README missing exact issueUrl: ${story.issueUrl}`);
+    if (!readme.includes(story.prUrl)) errors.push(`README missing exact prUrl: ${story.prUrl}`);
+  }
+  if (errors.length) {
+    console.error("VALIDATION FAILED:\n" + errors.map((e) => ` - ${e}`).join("\n"));
+    process.exitCode = 1;
+  } else {
+    console.log(`VALIDATION PASSED: ${Object.keys(cardMap).length} SVGs and all README links verified.`);
+  }
+}
+
+async function main() {
+  const cards = {};
+  const { svg: portraitSvg } = await buildPortraitCard();
+  cards["01-portrait.svg"] = portraitSvg;
+  cards["02-process.svg"] = await buildProcessCard();
+  cards["03-opensource.svg"] = await buildOpenSourceCard();
+  for (let i = 0; i < config.stories.length; i++) {
+    cards[`0${i + 4}-story-${i + 1}.svg`] = await buildStoryCard(config.stories[i], i);
+  }
+  cards["07-skills-heading.svg"] = await buildSkillsHeadingCard();
+  for (let i = 0; i < config.radar.charts.length; i++) {
+    const chart = config.radar.charts[i];
+    cards[chart.file] = await buildRadarCard(chart, i);
+  }
+  cards["12-dev-tools.svg"] = await buildDevToolsCard();
+
+  for (const [file, svg] of Object.entries(cards)) {
+    writeFileSync(join(CARDS_DIR, file), svg, "utf8");
+  }
+  const readme = buildReadmeMarkdown();
+  writeFileSync(join(ROOT, "README.md"), readme, "utf8");
+  writeFileSync(join(ROOT, "preview.html"), buildPreviewHtml(), "utf8");
+  validateOutputs(cards, readme);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
 });
-md.push(img('areas-heading'));
-md.push(`<p align="center">\n${img('radar-1', '49%')}${img('radar-2', '49%')}\n</p>`);
-md.push(`<p align="center">\n${img('radar-3', '49%')}${img('radar-4', '49%')}\n</p>`);
-md.push(img('tools'));
-md.push(cfg.closingNote);
-await fs.writeFile(path.join(ROOT, 'README.md'), md.join('\n\n') + '\n');
-
-// ---------------------------------------------------------------- report
-console.log('');
-for (const w of warnings) console.warn(w);
-if (problems.length) {
-  console.error('\nLAYOUT PROBLEMS:');
-  for (const p of problems) console.error('  ' + p);
-}
-console.log(`\n${registry.length} cards written to profile/cards/ (${(registry.reduce((a, r) => a + r.bytes, 0) / 1024).toFixed(0)} KB total)`);
-for (const r of registry) console.log(`  ${r.name.padEnd(22)} ${(r.bytes / 1024).toFixed(1)} KB`);
-console.log(`README.md written.  PORTRAIT: ${source}`);
-if (problems.length) process.exit(1);

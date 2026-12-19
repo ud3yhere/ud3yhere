@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Static animated SVG card generator for a GitHub profile README",
+  "description": "Animated dark-theme SVG card stack for GitHub profile README",
   "scripts": {
-    "build": "node profile/render.mjs"
+    "build": "node profile/render.mjs",
+    "preview": "node -e \"import('node:http').then(async({createServer})=>{const fs=await import('node:fs');const path=await import('node:path');const mime={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.json':'application/json'};createServer((req,res)=>{const clean=(req.url||'/').split('?')[0];const rel=clean==='/'?'preview.html':clean.replace(/^\\/+/, '');const full=path.resolve(process.cwd(),rel);if(!full.startsWith(process.cwd())||!fs.existsSync(full)){res.writeHead(404);res.end('Not found');return;}res.writeHead(200,{'content-type':mime[path.extname(full)]||'application/octet-stream'});res.end(fs.readFileSync(full));}).listen(4173,()=>console.log('Local README preview: http://localhost:4173'));})\""
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "5.3.1",
-    "sharp": "0.35.6",
-    "subset-font": "2.10.0"
+    "@fontsource/jetbrains-mono": "5.1.1",
+    "sharp": "0.33.5",
+    "subset-font": "2.4.0"
   }
 }

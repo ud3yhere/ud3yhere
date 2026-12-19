@@ -1,0 +1,146 @@
+[
+ {
+  "id": "header",
+  "alt": "UDAY: Full stack developer working across Azure, cloud and AI, Bengaluru, India. Photo and name drawn as a grid of squares.",
+  "width": "100%",
+  "href": null,
+  "pair": false,
+  "link": false
+ },
+ {
+  "id": "about",
+  "alt": "About UDAY as a git log: feat: building cloud + AI solutions at Meteoros Automation; learn: Azure, system design and stronger fundamentals; ship: top 0.5% in GSSoC 2026 with 61 merged PRs; init: first commit, B.Tech CSE at GPREC Kurnool",
+  "width": "100%",
+  "href": null,
+  "pair": false,
+  "link": false
+ },
+ {
+  "id": "stack",
+  "alt": "Tech stack: JavaScript, React, Next.js, Node.js, Express, MongoDB, Python, Docker, Git, GitHub, Azure, Bash, Three.js, GSAP, HTML5, Frappe",
+  "width": "100%",
+  "href": null,
+  "pair": false,
+  "link": false
+ },
+ {
+  "id": "stats",
+  "alt": "GitHub stats: 1284 commits, 96 pull requests, 41 issues, 58 stars, 27 repositories (sample data)",
+  "width": "49%",
+  "href": null,
+  "pair": true,
+  "link": false
+ },
+ {
+  "id": "languages",
+  "alt": "Most used languages as a 10 by 10 grid, one square per percent (sample data)",
+  "width": "49%",
+  "href": null,
+  "pair": true,
+  "link": false
+ },
+ {
+  "id": "streak",
+  "alt": "Contribution graph for the last year with total contributions, current streak and longest streak (sample data)",
+  "width": "100%",
+  "href": null,
+  "pair": false,
+  "link": false
+ },
+ {
+  "id": "projects-heading",
+  "alt": "Projects",
+  "width": "100%",
+  "href": null,
+  "pair": false,
+  "link": false
+ },
+ {
+  "id": "project-1",
+  "alt": "CampusEventHub: MERN platform for managing inter-college events, from registration to results. Tags: MERN, Events, Full stack",
+  "width": "49%",
+  "href": "https://github.com/ud3yhere/CampusEventHub",
+  "pair": true,
+  "link": false
+ },
+ {
+  "id": "project-2",
+  "alt": "LearnHub: Open source MERN e-learning platform built with contributors. Tags: MERN, E-learning, Open source",
+  "width": "49%",
+  "href": "https://github.com/ud3yhere/LearnHub",
+  "pair": true,
+  "link": false
+ },
+ {
+  "id": "project-3",
+  "alt": "Credify: Blockchain-based academic credential verification with selective disclosure. Tags: Blockchain, Credentials, Final year",
+  "width": "49%",
+  "href": "https://github.com/ud3yhere/Credify",
+  "pair": true,
+  "link": false
+ },
+ {
+  "id": "project-4",
+  "alt": "portfolio: Cinematic creative portfolio with GSAP, Three.js and Lenis smooth scroll. Tags: GSAP, Three.js, Lenis",
+  "width": "49%",
+  "href": "https://udayworks.me",
+  "pair": true,
+  "link": false
+ },
+ {
+  "id": "link-1",
+  "alt": "Portfolio: udayworks.me",
+  "width": "32%",
+  "href": "https://udayworks.me",
+  "pair": false,
+  "link": true
+ },
+ {
+  "id": "link-2",
+  "alt": "GitHub: @ud3yhere",
+  "width": "32%",
+  "href": "https://github.com/ud3yhere",
+  "pair": false,
+  "link": true
+ },
+ {
+  "id": "link-3",
+  "alt": "LinkedIn: in/ud3yhere",
+  "width": "32%",
+  "href": "https://www.linkedin.com/in/ud3yhere/",
+  "pair": false,
+  "link": true
+ },
+ {
+  "id": "link-4",
+  "alt": "X: @ud3y_here",
+  "width": "32%",
+  "href": "https://x.com/ud3y_here",
+  "pair": false,
+  "link": true
+ },
+ {
+  "id": "link-5",
+  "alt": "Instagram: @ud3y.here",
+  "width": "32%",
+  "href": "https://www.instagram.com/ud3y.here/",
+  "pair": false,
+  "link": true
+ },
+ {
+  "id": "link-6",
+  "alt": "Email: udaysomapuram@gmail.com",
+  "width": "32%",
+  "href": "mailto:udaysomapuram@gmail.com",
+  "pair": false,
+  "link": true
+ },
+ {
+  "id": "footer",
+  "alt": "git push origin main: Everything up-to-date",
+  "width": "100%",
+  "href": null,
+  "pair": false,
+  "link": false
+ }
+]

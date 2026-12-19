@@ -1,0 +1,80 @@
+{
+  "username": "ud3yhere",
+  "name": "UDAY",
+  "role": "Full stack developer working across Azure, cloud and AI",
+  "location": "Bengaluru, India",
+  "photo": "profile/photo.jpg",
+  "photoCrop": null,
+  "about": [
+    { "message": "feat: building cloud + AI solutions at Meteoros Automation", "date": "2026-12-19" },
+    { "message": "learn: Azure, system design and stronger fundamentals", "date": "2026-12-15" },
+    { "message": "ship: top 0.5% in GSSoC 2026 with 61 merged PRs", "date": "2026-11" },
+    { "message": "init: first commit, B.Tech CSE at GPREC Kurnool", "date": "2022" }
+  ],
+  "stack": [
+    { "name": "JavaScript", "icon": "siJavascript" },
+    { "name": "React", "icon": "siReact" },
+    { "name": "Next.js", "icon": "siNextdotjs" },
+    { "name": "Node.js", "icon": "siNodedotjs" },
+    { "name": "Express", "icon": "siExpress" },
+    { "name": "MongoDB", "icon": "siMongodb" },
+    { "name": "Python", "icon": "siPython" },
+    { "name": "Docker", "icon": "siDocker" },
+    { "name": "Git", "icon": "siGit" },
+    { "name": "GitHub", "icon": "siGithub" },
+    { "name": "Azure", "icon": "azure" },
+    { "name": "Bash", "icon": "siGnubash" },
+    { "name": "Three.js", "icon": "siThreedotjs" },
+    { "name": "GSAP", "icon": "siGsap" },
+    { "name": "HTML5", "icon": "siHtml5" },
+    { "name": "Frappe", "icon": "siFrappe" }
+  ],
+  "projects": [
+    {
+      "repo": "ud3yhere/CampusEventHub",
+      "url": "https://github.com/ud3yhere/CampusEventHub",
+      "description": "MERN platform for managing inter-college events, from registration to results.",
+      "language": "JavaScript",
+      "tags": ["MERN", "Events", "Full stack"]
+    },
+    {
+      "repo": "ud3yhere/LearnHub",
+      "url": "https://github.com/ud3yhere/LearnHub",
+      "description": "Open source MERN e-learning platform built with contributors.",
+      "language": "JavaScript",
+      "tags": ["MERN", "E-learning", "Open source"]
+    },
+    {
+      "repo": "ud3yhere/Credify",
+      "url": "https://github.com/ud3yhere/Credify",
+      "description": "Blockchain-based academic credential verification with selective disclosure.",
+      "language": "",
+      "tags": ["Blockchain", "Credentials", "Final year"]
+    },
+    {
+      "repo": "ud3yhere/portfolio",
+      "url": "https://udayworks.me",
+      "description": "Cinematic creative portfolio with GSAP, Three.js and Lenis smooth scroll.",
+      "language": "JavaScript",
+      "tags": ["GSAP", "Three.js", "Lenis"]
+    }
+  ],
+  "links": [
+    { "label": "Portfolio", "handle": "udayworks.me", "url": "https://udayworks.me", "icon": "globe" },
+    { "label": "GitHub", "handle": "@ud3yhere", "url": "https://github.com/ud3yhere", "icon": "siGithub" },
+    { "label": "LinkedIn", "handle": "in/ud3yhere", "url": "https://www.linkedin.com/in/ud3yhere/", "icon": "linkedin" },
+    { "label": "X", "handle": "@ud3y_here", "url": "https://x.com/ud3y_here", "icon": "siX" },
+    { "label": "Instagram", "handle": "@ud3y.here", "url": "https://www.instagram.com/ud3y.here/", "icon": "siInstagram" },
+    { "label": "Email", "handle": "udaysomapuram@gmail.com", "url": "mailto:udaysomapuram@gmail.com", "icon": "mail" }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "sub": "#7A5E5A",
+      "levels": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "sub": "#A98F8B",
+      "levels": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}

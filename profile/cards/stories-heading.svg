@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="76" viewBox="0 0 1280 76" role="img" aria-label="Contribution stories">
+<title>Contribution stories</title>
+<defs></defs>
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAATYABAAAAAACYwAAAR9AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhxaBmA/U1RBVEwAZBEICocghXwLIAABNgIkAzwEIAWEJgcgDAcbsAdRVFEayb44sIlMfbCKsMAYl5RhEcjZEkNbF+6MDIv980z4Oh6KNX5v9+6LGpHEkEgikkS8QqWR1EISLYEh4tG82ZFOvY+C/3EAwIRSiEwcYsWVY5kUIJjLK9DaEXDYwh07LJ3LGHBgNOE4oF7/A7TD1rlVGCFTSgcGsm5RvfP/v3f67v+/ZQHOi4mHEUdz4qa2db61lgWUeD7WokALo06WlWkGeRPd98nKsLtaoB6QCiGEQilUqtcT1OpP90EzZ7v6IVUJ/4Ud6RQ9EhZX7WGX4pCBWLncWQW/LcXA/NizPxCFVARCWduq+dHZulTm2nyigjwVhoEF2uBYRx9dIKmRKIaR86cDuGrYcvHn3zXB1aEchq68uSMn5R8MSxJCtUS7QsYf6Pj20BLCziNsFDUJ7RIVQkYzQCAhKvMJuRbkF5Ao0I4SQImlQHP6TQrDjGZweILl/2bCuIXPuq+uuuyCc84UEm8IxNak6UqBwcsbiQEQm4FuoB2AkPK/whJIOogbD58tzCjBuCAno0CVm5POXtzeImr/35HLdwO1+wdfLMi9TS4vInu43uuIZBhwEoF+It0/kgB7GPTs6CChI8BFPumAemYpMZxjB2YPEUQojEQJBEgSAdJEJpiYYleC68iXM3UA06UMI1EFee4kpdH+aBi8vdWBrDSAXwTGFwZ7zgzc3MAJYJEeRxRGJCXAxgl7QoCd2slTdc3qiFx8RftNLgv2UpNmCdFN0z0dxqYpZbTFGqSbp4w7NGcwLBs6DSvWBUHDTnczG6RhNM3kdRk/l/Ebf7ZfUAf6+RfTSX2BefbxtHXCTkQ7RF/QQ1rNsOHCMAxKtswyTdPdF92KWvNZzMHBPQT6JC0bjfK2yKbIstGfa6poHm9o2G7O/4vAtfDd+Ha+8tOHBXCLN/iaMpPHafZPR8b47XE9o1Fb6WFQkCUopvisp2k6aOFUQfc54dxR/WyFM4bT65aZM3oFJsUrfKV3JH1yzwgXY6WHlQyv1dmZYSigzgkJbancLv4nVqqvKsv3XhnTJtKH7A73bD8nHo/5KdN2/cdasSJeUVYyYEljReMupy86HIaQd3jInfV4/vHLnZdX81dZtOHJPCiYX13iBrcHmCatxsYMbA9yTtaXQHFSfK965J64fBlykiRUamzth2JYCHJykRNeg5BTy+xHozemmqb9rqaKd/Di2e0Xyu7Pn/7436Yyx4oPQqUEwSfgzrU7/Lc0gCSJplxr1AUbuMHCdRXPYRKMoADnLwGeCzQ5rdodlXT3KyTqnFKIsgZPvO0x9PuNqdoTLEx1gqVJprFCL4us0rgauaBeJ1aq9gSb1Kv9j5phLCeIYcXZLWFF8QKGcHizQpY4cJb0WMDixS1yE8QJVHoIoh4ZxFmwiCeIq6KnpqejA11VNreq+GzzWzn0aOVo0KunX2gkmLNu4SlayWza3FulfwZcDRJ28lkgCOME0A66LVsSIjw3pIqUpnfJnJ7ZQkNjFr/7vmUz1AIEMZqwXs0TQzKURLX/oQcC+0HoygEAAA==) format('woff2')}
+text{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.an{transform-box:fill-box;transform-origin:center}
+.a0{animation:a0 12s cubic-bezier(.2,.9,.3,1.15) infinite both}
+.a1{animation:a1 12s ease-out infinite both}
+@keyframes a0{0%{opacity:0;transform:scale(.2)}0.833%{opacity:0;transform:scale(.2)}4.167%{opacity:1;transform:scale(1)}86.667%{opacity:1;transform:scale(1)}91.667%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+@keyframes a1{0%{opacity:0;transform:translateY(10px)}2.083%{opacity:0;transform:translateY(10px)}6.25%{opacity:1;transform:translateY(0)}86.667%{opacity:1;transform:translateY(0)}91.667%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.an{animation:none!important}}
+</style>
+<rect width="1280" height="76" fill="#000000"/>
+<rect class="an a0" x="40" y="26" width="12" height="12" rx="2" fill="#FE6B3D"/>
+<g class="an a1"><text x="66" y="40" font-size="28" font-weight="700" fill="#FFFFFF">Contribution stories</text></g>
+</svg>

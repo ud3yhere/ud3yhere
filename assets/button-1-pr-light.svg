@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="44" viewBox="0 0 150 44" role="img" aria-label="PR #99">
+<title>PR #99</title>
+<style>@font-face{font-family:'JBM';font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAUEABAAAAAAC+gAAASnAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbHhyEFgZgP1NUQVRMAFQRCAqJCIgSCxgAATYCJAMYBCAFhCYHIAwHG0IKyJ4DbtOMI6KriKOOVFKEHx1Fo0c8xsP/7+//59pnPx20O14DfxUb3CA0ViHE7xKpToT0fxIMPi9/3ks2P01qpAB3K3IL6t90BU/myTwRpxL+a0dvxbILOOIPwGmi4bVhU/8DpMMeW1P7VwC0PVkUrq7CVJkqIBixIwI3I1gBk6ycUEulmq1sAhdzXo257GudoknKBagBBIIiCAJKpkyRWXOSssBjgf/bAQFKNgLQnrrqezZ2tkC9H0V+bPPGpk7wIIPCDqrUY9Tao8p/H2NLVMkSE1XpXVyYIyDwSBwncCUHc0SGybFvPjQW9jz5+u2GNcgSwoE2BkS0Y6L9XQUBFQL4xYtQ1YupBZRxGhIXIhHjyoEuDJNCqAISHuA8nci4MdaZXQiALk4QxijjgKWJfVXs1qZEkgA2NA9NPJE88eyAag/Yo9irSWi7nWnaCeEYAmS/+C6FmA4uXq5pMRk7Tjy/CVc6uwTFgSxOAIk6yJOgGZAYaPsCEIB4BFNTCSWR4ODTVDNvzmJTXrpIG6QzaSFYeNg/1vGKMEjQ5aUZDl0wA3BZv4xi498TuP14uPSDXHrPIY1Kr9BPhiB4FLRQMIwe3F7XSQD/N/1rRAOELhaDoKEJCJCAaKcXkVZA+gwSKEALg4AWVhio8SiWxFqgNBn/hdLf3Dd0K0giENsPagAqQDfogTiFNBpABpC8n4fB4vBA06Whol+bZtPMu2SWVWShJOUHijJx4TzFoWdPhJIy4sIih6dQtiyJWykUHOsVdh96IpzxZ6XIfd5d6rGiYOH5fTcXzmwcei4uL4mSqywyBEKZq7pazC3F3JqodaevtDNEmXCYlFNFdGU1q9nHkc2gfFBt7r5vNxHWeLB+1Kg2SJP0q9G8JrfuwJ+e/Obf/CZ/eVVUpKK60T++23Cuu373nvDN5wCS3nyK3+UrL4uIi2t+tjp+cTjnW61W7Od6PvO8bwMOvcxcHBJp4RSU4+9eGRmnqGsOik9sViiaE7wt2/8c1ed6JkfGyAPV4e8IgfJrILH/VIbKLa9VLmu3OFWYTi0eOq/G3cTFsnNxIKNOPdrtXtbS/Vi+d+/tvXvDMXz5vu9N3u0uKyh+/9qbMPlG566b2lzz0Gvc82EdR0HWSGtjO0qunWNwK0xXmRWGUBBNYX/WqW91f/zBtlh/ci2EgDGIcS6khWJnJJOdfleQTerWRNLWgGlePj+glEzKd+7F/izVUHzlGeYzvH1y4Cy8ffPg70/FtkUqLL4KHAoI+BXGpRU9hC2tRRAve7QeqkCyJP6M/7lvflg/ZRIDbKyyU6eT2n3uVqCgMq9Asgrghk85JEzdhBTvImT4mYYsO2VQxliMhGPDSooANX0XhzAz1IAq4XdqEsAiSs3KtYjXqVyTepVyVatXq06nBNU6RWhXrl6LDsmUWii5iqDUpEqOau061LeWSby4qcPz0IWnTzripPbW5ZZLEEE+odV1H982klKrPu1bMS7M5aEJSVYNVPdggS9J006pQbVKnSThunSqo9RucjkgE51apWkQd+5q1femr0sFN5WUmrnfh+u+xQJHjJdu/6t5gVD5SmxPLS8BAAAA) format('woff2')}
+text{font-family:'JBM',ui-monospace,Menlo,Consolas,monospace}
+.a{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+.noise{opacity:0}
+@media (prefers-reduced-motion:reduce){.a{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="149" height="43" rx="12" fill="#FFFFFF" stroke="#E5E5E5"/>
+<rect x="16" y="12" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="20" y="12" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="28" y="12" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="32" y="12" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="20" y="16" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="32" y="16" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="20" y="20" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="32" y="20" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="20" y="24" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="32" y="24" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="16" y="28" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="20" y="28" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="28" y="28" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<rect x="32" y="28" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
+<text x="46" y="28" font-size="15" font-weight="700" fill="#111111" text-anchor="start">PR #99</text>
+</svg>

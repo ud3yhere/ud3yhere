@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="Good UX doesn’t say things twice. My profile is on the left, and my pinned repos and contribution activity are below.">
+<title>Good UX doesn’t say things twice. My profile is on the left, and my pinned repos and contribution activity are below.</title>
+<desc>Good UX doesn’t say things twice. My profile is on the left, and my pinned repos and contribution activity are below.</desc>
+<style>@font-face{font-family:'JBM';font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAAAQ4ABAAAAAACJQAAAPdAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhwoBmA/U1RBVF4AbBEICoVchGILGAABNgIkAxgEIAWEPgcgDAcb7AbILgbsxuVC780m87CQFvIYgA+f9dAtHw//v47/fe7M08yHlX6C2RxV36sfYKjE6mZSFv5vf999a7UPeuZ7RTe4mXVTpU+X/3dto5m8zq3iko6kUW3b+T+TRsg0+r+skW//A6jDnric/ligj7sxgaOMoz1o2taxrG0BZTAXPjUWJVaghYl0aYPuJgfqbItAPUBikqFCjaAotBNCjBmXkAFxOfwXJpge2DyeLa4r7WiCLCwZlKcFsVMFaXORgExms2OZToyAEjV87bBw0ihAbkIn3dmffyeYrxf9OgFx4u1TkHqkF+jEWwjVEprxRDcem1bWdBBYvb60gWgo9BDDRyakaAQQyJAij52kq0jNrbEMitsgITvYFdnuXhZAmgjjKemkDCVQAJv3X7owQbR3cOuOOeqQg/baXfDDITbeuCEoQQugHr6A6A9ADkiSoM3FPWjZoE3RrGVoiyYhTTuWTpwFr1BUlOaUveqelpOPqX00b8t5EHVPiolH1D6e4XhSdz6dMFBHvba+KLnbsXz0KH9GVv0yK6IkoTJQK3yRtCSVFSUHxlKRLQum+nsZPLJ+XnvNsKCewA/qrzPepxEF6rviPFd5jrN2lweWlQsPbbb+n2l7zs+zpFh0eKvF72SrQ7z/mJluS1REbd5V3klizaLMabG29PLG4s2iWK0lUYdtaA6J6zTIYZ4bVgnVmpErFMoiy4BfWYicuJYpRKVZKrHEblJ+fk5+Y9ancKwsvPTHMmEHJnl7tboxa6MYp8a5N9M2Ken2yx/T3q/Ckhd5Z2sjmTjR6Ugvrcxpy6sxmJFaixyoCLxBLhbHIXm6lBZpoWdR92fBpUeecDwT0DawWjVquUxZhKesysLcaa2JFeJprCyqwMkGjNEUiiMGvRXp4zOBMD4p3mFbTlteXrR8M+uVbbhxbhZE81kp6uHur7Cwge6z4XlGC31vPxqeks8q1/cb5jty3fGmfkAQSIPzF3X/q8WhQ77Gs+wjvDzaWxLbrw7e/3T/q2lB9gGV0gaXXxiSFkwQ/7guYnxHdMedXGzNFCgVrzTEAAKlXaqdVblFWCahtFkm8hpc9cNyoZ0bLmngDpcZYorL9VPFVWgjga3UB10hqKcFl2vgDtdQPcU/1UgAZgGqJ82C7UkhetsjRIzAtkTYeKYnkcayATSgLg3BOBRPph3CZBEBDSYnJicj2+7DXBO2begpBnF408vrG61fWD0HdAHzi8anuqRRmCqjA5B2njwuhQlIiPfWcZjDJgDmIhf3yM+z6SwTEhLVRDaB46WhHFA1L+i0+d14mSdft//pACH3YhhefgAA) format('woff2')}
+@font-face{font-family:'JBM';font-weight:700;src:url(data:font/woff2;base64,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) format('woff2')}
+text{font-family:'JBM',ui-monospace,Menlo,Consolas,monospace}
+text.serif{font-family:'Cut',Georgia,serif}
+.a{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+.noise{opacity:0}
+@keyframes cut0{0%{opacity:0}34%{opacity:1}40%{opacity:0}62%{opacity:1}66%,100%{opacity:0}}.cut0{animation-name:cut0}
+@keyframes nudge0{0%,34%{transform:none}36%{transform:translateX(-14px)}38%{transform:none}40%{transform:translateX(-14px)}43%,100%{transform:none}}.nudge0{animation-name:nudge0}
+@keyframes pop7_5{0%,7.5%{opacity:0;transform:scale(.2)}10.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop7_5{animation-name:pop7_5}
+@keyframes pop8{0%,8%{opacity:0;transform:scale(.2)}11%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop8{animation-name:pop8}
+@keyframes pop8_5{0%,8.5%{opacity:0;transform:scale(.2)}11.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop8_5{animation-name:pop8_5}
+@keyframes pop9{0%,9%{opacity:0;transform:scale(.2)}12%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop9{animation-name:pop9}
+@keyframes pop9_5{0%,9.5%{opacity:0;transform:scale(.2)}12.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop9_5{animation-name:pop9_5}
+@keyframes pop10{0%,10%{opacity:0;transform:scale(.2)}13%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop10{animation-name:pop10}
+@keyframes pop10_5{0%,10.5%{opacity:0;transform:scale(.2)}13.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop10_5{animation-name:pop10_5}
+@keyframes pop11{0%,11%{opacity:0;transform:scale(.2)}14%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop11{animation-name:pop11}
+@keyframes fade10{0%,10%{opacity:0}13%,91%{opacity:1}96%,100%{opacity:0}}.fade10{animation-name:fade10}
+@keyframes fade11{0%,11%{opacity:0}14%,91%{opacity:1}96%,100%{opacity:0}}.fade11{animation-name:fade11}
+@keyframes cut1{0%{opacity:0}42%{opacity:1}48%{opacity:0}68%{opacity:1}72%,100%{opacity:0}}.cut1{animation-name:cut1}
+@keyframes nudge1{0%,42%{transform:none}44%{transform:translateY(14px)}46%{transform:none}48%{transform:translateY(14px)}51%,100%{transform:none}}.nudge1{animation-name:nudge1}
+@keyframes pop15{0%,15%{opacity:0;transform:scale(.2)}18%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop15{animation-name:pop15}
+@keyframes pop15_5{0%,15.5%{opacity:0;transform:scale(.2)}18.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop15_5{animation-name:pop15_5}
+@keyframes pop16{0%,16%{opacity:0;transform:scale(.2)}19%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop16{animation-name:pop16}
+@keyframes pop16_5{0%,16.5%{opacity:0;transform:scale(.2)}19.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop16_5{animation-name:pop16_5}
+@keyframes pop17{0%,17%{opacity:0;transform:scale(.2)}20%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop17{animation-name:pop17}
+@keyframes pop17_5{0%,17.5%{opacity:0;transform:scale(.2)}20.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop17_5{animation-name:pop17_5}
+@keyframes pop18{0%,18%{opacity:0;transform:scale(.2)}21%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop18{animation-name:pop18}
+@keyframes pop18_5{0%,18.5%{opacity:0;transform:scale(.2)}21.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop18_5{animation-name:pop18_5}
+@keyframes fade18{0%,18%{opacity:0}21%,91%{opacity:1}96%,100%{opacity:0}}.fade18{animation-name:fade18}
+@keyframes fade19{0%,19%{opacity:0}22%,91%{opacity:1}96%,100%{opacity:0}}.fade19{animation-name:fade19}
+@keyframes cut2{0%{opacity:0}50%{opacity:1}56%{opacity:0}74%{opacity:1}78%,100%{opacity:0}}.cut2{animation-name:cut2}
+@keyframes nudge2{0%,50%{transform:none}52%{transform:translateY(14px)}54%{transform:none}56%{transform:translateY(14px)}59%,100%{transform:none}}.nudge2{animation-name:nudge2}
+@keyframes pop23{0%,23%{opacity:0;transform:scale(.2)}26%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop23{animation-name:pop23}
+@keyframes pop23_5{0%,23.5%{opacity:0;transform:scale(.2)}26.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop23_5{animation-name:pop23_5}
+@keyframes pop24{0%,24%{opacity:0;transform:scale(.2)}27%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop24{animation-name:pop24}
+@keyframes pop24_5{0%,24.5%{opacity:0;transform:scale(.2)}27.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop24_5{animation-name:pop24_5}
+@keyframes pop25{0%,25%{opacity:0;transform:scale(.2)}28%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop25{animation-name:pop25}
+@keyframes pop25_5{0%,25.5%{opacity:0;transform:scale(.2)}28.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop25_5{animation-name:pop25_5}
+@keyframes pop26{0%,26%{opacity:0;transform:scale(.2)}29%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop26{animation-name:pop26}
+@keyframes pop26_5{0%,26.5%{opacity:0;transform:scale(.2)}29.5%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop26_5{animation-name:pop26_5}
+@keyframes fade26{0%,26%{opacity:0}29%,91%{opacity:1}96%,100%{opacity:0}}.fade26{animation-name:fade26}
+@keyframes fade27{0%,27%{opacity:0}30%,91%{opacity:1}96%,100%{opacity:0}}.fade27{animation-name:fade27}
+@media (prefers-reduced-motion:reduce){.a{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="1279" height="299" rx="12" fill="#FFFFFF" stroke="#E5E5E5"/>
+<text x="40" y="58" font-size="28" font-weight="700" fill="#111111" text-anchor="start">Good UX doesn’t say things twice.</text>
+<rect x="40" y="96" width="384" height="168" rx="12" fill="none" stroke="#E5E5E5"/>
+<rect x="40" y="96" width="384" height="168" rx="12" fill="#FFD9CC" class="a cut0" opacity="0" style="animation-timing-function:step-end"/>
+<g class="a nudge0">
+<rect x="101" y="141" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop7_5"/>
+<rect x="90" y="152" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop7_5"/>
+<rect x="101" y="152" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop8"/>
+<rect x="79" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop7_5"/>
+<rect x="90" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop8"/>
+<rect x="101" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop8_5"/>
+<rect x="112" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop9"/>
+<rect x="123" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop9_5"/>
+<rect x="134" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop10"/>
+<rect x="68" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop7_5"/>
+<rect x="79" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop8"/>
+<rect x="90" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop8_5"/>
+<rect x="101" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop9"/>
+<rect x="112" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop9_5"/>
+<rect x="123" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop10"/>
+<rect x="134" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop10_5"/>
+<rect x="79" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop8_5"/>
+<rect x="90" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop9"/>
+<rect x="101" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop9_5"/>
+<rect x="112" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop10"/>
+<rect x="123" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop10_5"/>
+<rect x="134" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop11"/>
+<rect x="90" y="196" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop9_5"/>
+<rect x="101" y="196" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop10"/>
+<rect x="101" y="207" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop10_5"/>
+</g>
+<text x="164" y="176" font-size="22" font-weight="700" fill="#111111" text-anchor="start" class="a fade10">My profile</text>
+<text x="164" y="204" font-size="16" font-weight="400" fill="#111111" text-anchor="start" class="a fade11">on the left</text>
+<rect x="448" y="96" width="384" height="168" rx="12" fill="none" stroke="#E5E5E5"/>
+<rect x="448" y="96" width="384" height="168" rx="12" fill="#FFD9CC" class="a cut1" opacity="0" style="animation-timing-function:step-end"/>
+<g class="a nudge1">
+<rect x="498" y="141" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop15"/>
+<rect x="509" y="141" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop15_5"/>
+<rect x="520" y="141" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop16"/>
+<rect x="498" y="152" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop15_5"/>
+<rect x="509" y="152" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop16"/>
+<rect x="520" y="152" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop16_5"/>
+<rect x="498" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop16"/>
+<rect x="509" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop16_5"/>
+<rect x="520" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop17"/>
+<rect x="476" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop15_5"/>
+<rect x="487" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop16"/>
+<rect x="498" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop16_5"/>
+<rect x="509" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop17"/>
+<rect x="520" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop17_5"/>
+<rect x="531" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop18"/>
+<rect x="542" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop18_5"/>
+<rect x="487" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop16_5"/>
+<rect x="498" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop17"/>
+<rect x="509" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop17_5"/>
+<rect x="520" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop18"/>
+<rect x="531" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop18_5"/>
+<rect x="498" y="196" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop17_5"/>
+<rect x="509" y="196" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop18"/>
+<rect x="520" y="196" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop18_5"/>
+<rect x="509" y="207" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop18_5"/>
+</g>
+<text x="572" y="176" font-size="22" font-weight="700" fill="#111111" text-anchor="start" class="a fade18">Pinned repos</text>
+<text x="572" y="204" font-size="16" font-weight="400" fill="#111111" text-anchor="start" class="a fade19">below</text>
+<rect x="856" y="96" width="384" height="168" rx="12" fill="none" stroke="#E5E5E5"/>
+<rect x="856" y="96" width="384" height="168" rx="12" fill="#FFD9CC" class="a cut2" opacity="0" style="animation-timing-function:step-end"/>
+<g class="a nudge2">
+<rect x="906" y="141" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop23"/>
+<rect x="917" y="141" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop23_5"/>
+<rect x="928" y="141" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop24"/>
+<rect x="906" y="152" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop23_5"/>
+<rect x="917" y="152" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop24"/>
+<rect x="928" y="152" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop24_5"/>
+<rect x="906" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop24"/>
+<rect x="917" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop24_5"/>
+<rect x="928" y="163" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop25"/>
+<rect x="884" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop23_5"/>
+<rect x="895" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop24"/>
+<rect x="906" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop24_5"/>
+<rect x="917" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop25"/>
+<rect x="928" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop25_5"/>
+<rect x="939" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop26"/>
+<rect x="950" y="174" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop26_5"/>
+<rect x="895" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop24_5"/>
+<rect x="906" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop25"/>
+<rect x="917" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop25_5"/>
+<rect x="928" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop26"/>
+<rect x="939" y="185" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop26_5"/>
+<rect x="906" y="196" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop25_5"/>
+<rect x="917" y="196" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop26"/>
+<rect x="928" y="196" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop26_5"/>
+<rect x="917" y="207" width="9.5" height="9.5" rx="2" fill="#FE6B3D" class="a pop26_5"/>
+</g>
+<text x="980" y="176" font-size="17" font-weight="700" fill="#111111" text-anchor="start" class="a fade26">Contribution activity</text>
+<text x="980" y="204" font-size="16" font-weight="400" fill="#111111" text-anchor="start" class="a fade27">below</text>
+</svg>

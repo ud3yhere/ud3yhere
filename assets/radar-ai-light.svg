@@ -1,39 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="540" viewBox="0 0 630 540" role="img" aria-label="04 / AI, ML &amp; Data. Scores out of 8: Generative AI 4.8, AI Agents 3.2, Microsoft Foundry 4.0, Copilot Studio 4.0, LLM APIs 3.2, Embeddings 2.4, Semantic Search 2.4, Pandas 2.4, NumPy 2.4, RAG 1.6.">
-<title>04 / AI, ML &amp; Data. Scores out of 8: Generative AI 4.8, AI Agents 3.2, Microsoft Foundry 4.0, Copilot Studio 4.0, LLM APIs 3.2, Embeddings 2.4, Semantic Search 2.4, Pandas 2.4, NumPy 2.4, RAG 1.6.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="540" viewBox="0 0 630 540" role="img" aria-label="04 / AI, ML &amp; Data. Skills: Generative AI, AI Agents, Microsoft Foundry, Copilot Studio, LLM APIs, Embeddings, Semantic Search, Pandas, NumPy, RAG.">
+<title>04 / AI, ML &amp; Data. Skills: Generative AI, AI Agents, Microsoft Foundry, Copilot Studio, LLM APIs, Embeddings, Semantic Search, Pandas, NumPy, RAG.</title>
+<desc>04 / AI, ML &amp; Data. Skills: Generative AI, AI Agents, Microsoft Foundry, Copilot Studio, LLM APIs, Embeddings, Semantic Search, Pandas, NumPy, RAG.</desc>
 <style>@font-face{font-family:'JBM';font-weight:400;src:url(data:font/woff2;base64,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) format('woff2')}
 @font-face{font-family:'JBM';font-weight:700;src:url(data:font/woff2;base64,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) format('woff2')}
 text{font-family:'JBM',ui-monospace,Menlo,Consolas,monospace}
+text.serif{font-family:'Cut',Georgia,serif}
 .a{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
 .noise{opacity:0}
+@keyframes enter3{0%,3%{opacity:0}7%,93%{opacity:1}97%,100%{opacity:0}}.enter3{animation-name:enter3}
 @keyframes grow5{0%,5%{opacity:0;transform:scale(0)}21%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.grow5{animation-name:grow5}
 @keyframes pop22{0%,22%{opacity:0;transform:scale(.2)}25%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop22{animation-name:pop22}
+@keyframes blip0{0%,38%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}46%,100%{opacity:0;transform:scale(1.8)}}.blip0{animation-name:blip0}
 @keyframes fade12{0%,12%{opacity:0}15%,91%{opacity:1}96%,100%{opacity:0}}.fade12{animation-name:fade12}
 @keyframes pop23{0%,23%{opacity:0;transform:scale(.2)}26%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop23{animation-name:pop23}
+@keyframes blip1{0%,42%{opacity:0;transform:scale(.4)}44%{opacity:1;transform:scale(1)}50%,100%{opacity:0;transform:scale(1.8)}}.blip1{animation-name:blip1}
 @keyframes fade13{0%,13%{opacity:0}16%,91%{opacity:1}96%,100%{opacity:0}}.fade13{animation-name:fade13}
 @keyframes pop24{0%,24%{opacity:0;transform:scale(.2)}27%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop24{animation-name:pop24}
+@keyframes blip2{0%,46%{opacity:0;transform:scale(.4)}48%{opacity:1;transform:scale(1)}54%,100%{opacity:0;transform:scale(1.8)}}.blip2{animation-name:blip2}
 @keyframes fade14{0%,14%{opacity:0}17%,91%{opacity:1}96%,100%{opacity:0}}.fade14{animation-name:fade14}
 @keyframes pop25{0%,25%{opacity:0;transform:scale(.2)}28%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop25{animation-name:pop25}
+@keyframes blip3{0%,50%{opacity:0;transform:scale(.4)}52%{opacity:1;transform:scale(1)}58%,100%{opacity:0;transform:scale(1.8)}}.blip3{animation-name:blip3}
 @keyframes fade15{0%,15%{opacity:0}18%,91%{opacity:1}96%,100%{opacity:0}}.fade15{animation-name:fade15}
 @keyframes pop26{0%,26%{opacity:0;transform:scale(.2)}29%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop26{animation-name:pop26}
+@keyframes blip4{0%,54%{opacity:0;transform:scale(.4)}56%{opacity:1;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.8)}}.blip4{animation-name:blip4}
 @keyframes fade16{0%,16%{opacity:0}19%,91%{opacity:1}96%,100%{opacity:0}}.fade16{animation-name:fade16}
 @keyframes pop27{0%,27%{opacity:0;transform:scale(.2)}30%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop27{animation-name:pop27}
+@keyframes blip5{0%,58%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1)}66%,100%{opacity:0;transform:scale(1.8)}}.blip5{animation-name:blip5}
 @keyframes fade17{0%,17%{opacity:0}20%,91%{opacity:1}96%,100%{opacity:0}}.fade17{animation-name:fade17}
 @keyframes pop28{0%,28%{opacity:0;transform:scale(.2)}31%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop28{animation-name:pop28}
+@keyframes blip6{0%,62%{opacity:0;transform:scale(.4)}64%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.8)}}.blip6{animation-name:blip6}
 @keyframes fade18{0%,18%{opacity:0}21%,91%{opacity:1}96%,100%{opacity:0}}.fade18{animation-name:fade18}
 @keyframes pop29{0%,29%{opacity:0;transform:scale(.2)}32%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop29{animation-name:pop29}
+@keyframes blip7{0%,66%{opacity:0;transform:scale(.4)}68%{opacity:1;transform:scale(1)}74%,100%{opacity:0;transform:scale(1.8)}}.blip7{animation-name:blip7}
 @keyframes fade19{0%,19%{opacity:0}22%,91%{opacity:1}96%,100%{opacity:0}}.fade19{animation-name:fade19}
 @keyframes pop30{0%,30%{opacity:0;transform:scale(.2)}33%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop30{animation-name:pop30}
+@keyframes blip8{0%,70%{opacity:0;transform:scale(.4)}72%{opacity:1;transform:scale(1)}78%,100%{opacity:0;transform:scale(1.8)}}.blip8{animation-name:blip8}
 @keyframes fade20{0%,20%{opacity:0}23%,91%{opacity:1}96%,100%{opacity:0}}.fade20{animation-name:fade20}
 @keyframes pop31{0%,31%{opacity:0;transform:scale(.2)}34%,91%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}.pop31{animation-name:pop31}
+@keyframes blip9{0%,74%{opacity:0;transform:scale(.4)}76%{opacity:1;transform:scale(1)}82%,100%{opacity:0;transform:scale(1.8)}}.blip9{animation-name:blip9}
 @keyframes fade21{0%,21%{opacity:0}24%,91%{opacity:1}96%,100%{opacity:0}}.fade21{animation-name:fade21}
+@keyframes sweep{0%,37%{opacity:0;transform:rotate(0deg)}38%{opacity:1}78%{opacity:1;transform:rotate(360deg)}80%,100%{opacity:0;transform:rotate(360deg)}}.sweep{animation-name:sweep}
 @media (prefers-reduced-motion:reduce){.a{animation:none!important}}</style>
 <rect x="0.5" y="0.5" width="629" height="539" rx="12" fill="#FFFFFF" stroke="#E5E5E5"/>
+<g class="a enter3">
 <text x="315" y="50" font-size="25" font-weight="400" fill="#666666" text-anchor="middle">04 / AI, ML &amp; Data</text>
-<polygon points="315.00,286.25 325.43,289.64 331.88,298.51 331.88,309.49 325.43,318.36 315.00,321.75 304.57,318.36 298.12,309.49 298.12,298.51 304.57,289.64" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-dasharray="4 4"/>
-<polygon points="315.00,268.50 335.87,275.28 348.76,293.03 348.76,314.97 335.87,332.72 315.00,339.50 294.13,332.72 281.24,314.97 281.24,293.03 294.13,275.28" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-dasharray="4 4"/>
-<polygon points="315.00,250.75 346.30,260.92 365.64,287.54 365.64,320.46 346.30,347.08 315.00,357.25 283.70,347.08 264.36,320.46 264.36,287.54 283.70,260.92" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-dasharray="4 4"/>
-<polygon points="315.00,233.00 356.73,246.56 382.53,282.06 382.53,325.94 356.73,361.44 315.00,375.00 273.27,361.44 247.47,325.94 247.47,282.06 273.27,246.56" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-dasharray="4 4"/>
-<polygon points="315.00,215.25 367.17,232.20 399.41,276.57 399.41,331.43 367.17,375.80 315.00,392.75 262.83,375.80 230.59,331.43 230.59,276.57 262.83,232.20" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-dasharray="4 4"/>
+<polygon points="315.00,275.60 331.69,281.02 342.01,295.22 342.01,312.78 331.69,326.98 315.00,332.40 298.31,326.98 287.99,312.78 287.99,295.22 298.31,281.02" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-dasharray="4 4"/>
+<polygon points="315.00,247.20 348.39,258.05 369.02,286.45 369.02,321.55 348.39,349.95 315.00,360.80 281.61,349.95 260.98,321.55 260.98,286.45 281.61,258.05" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-dasharray="4 4"/>
+<polygon points="315.00,218.80 365.08,235.07 396.03,277.67 396.03,330.33 365.08,372.93 315.00,389.20 264.92,372.93 233.97,330.33 233.97,277.67 264.92,235.07" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-dasharray="4 4"/>
+<polygon points="315.00,190.40 381.77,212.10 423.04,268.90 423.04,339.10 381.77,395.90 315.00,417.60 248.23,395.90 206.96,339.10 206.96,268.90 248.23,212.10" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-dasharray="4 4"/>
+<polygon points="315.00,162.00 398.47,189.12 450.05,260.12 450.05,347.88 398.47,418.88 315.00,446.00 231.53,418.88 179.95,347.88 179.95,260.12 231.53,189.12" fill="none" stroke="#E5E5E5" stroke-width="1" stroke-dasharray="4 4"/>
 <line x1="315" y1="304" x2="315.00" y2="162.00" stroke="#E5E5E5" stroke-width="1"/>
 <line x1="315" y1="304" x2="398.47" y2="189.12" stroke="#E5E5E5" stroke-width="1"/>
 <line x1="315" y1="304" x2="450.05" y2="260.12" stroke="#E5E5E5" stroke-width="1"/>
@@ -44,26 +59,38 @@ text{font-family:'JBM',ui-monospace,Menlo,Consolas,monospace}
 <line x1="315" y1="304" x2="179.95" y2="347.88" stroke="#E5E5E5" stroke-width="1"/>
 <line x1="315" y1="304" x2="179.95" y2="260.12" stroke="#E5E5E5" stroke-width="1"/>
 <line x1="315" y1="304" x2="231.53" y2="189.12" stroke="#E5E5E5" stroke-width="1"/>
-<polygon class="a grow5" points="315.00,218.80 348.39,258.05 382.53,282.06 382.53,325.94 348.39,349.95 315.00,346.60 289.96,338.46 274.48,317.16 274.48,290.84 298.31,281.02" fill="#FE6B3D" fill-opacity="0.18" stroke="#FE6B3D" stroke-width="3" stroke-linejoin="round" style="transform-box:view-box;transform-origin:315px 304px"/>
+<polygon class="a grow5" points="315.00,204.60 356.73,246.56 396.03,277.67 396.03,330.33 356.73,361.44 315.00,360.80 281.61,349.95 260.98,321.55 260.98,286.45 289.96,269.54" fill="#FE6B3D" fill-opacity="0.18" stroke="#FE6B3D" stroke-width="3" stroke-linejoin="round" style="transform-box:view-box;transform-origin:315px 304px"/>
 <circle cx="315" cy="304" r="1" fill="#5A5A5A"/>
-<rect x="311.50" y="215.30" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop22"/>
-<text x="315.00" y="151.00" font-size="14.5" font-weight="700" fill="#111111" text-anchor="middle" class="a fade12">Generative AI</text>
-<rect x="344.89" y="254.55" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop23"/>
-<text x="407.87" y="181.18" font-size="14.5" font-weight="400" fill="#666666" text-anchor="start" class="a fade13">AI Agents</text>
-<rect x="379.03" y="278.56" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop24"/>
-<text x="465.27" y="260.18" font-size="14.5" font-weight="700" fill="#111111" text-anchor="start" class="a fade14">Microsoft Foundry</text>
-<rect x="379.03" y="322.44" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop25"/>
-<text x="465.27" y="357.82" font-size="14.5" font-weight="700" fill="#111111" text-anchor="start" class="a fade15">Copilot Studio</text>
-<rect x="344.89" y="346.45" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop26"/>
-<text x="407.87" y="436.82" font-size="14.5" font-weight="400" fill="#666666" text-anchor="start" class="a fade16">LLM APIs</text>
-<rect x="311.50" y="343.10" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop27"/>
-<text x="315.00" y="467.00" font-size="14.5" font-weight="400" fill="#666666" text-anchor="middle" class="a fade17">Embeddings</text>
-<rect x="286.46" y="334.96" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop28"/>
-<text x="222.13" y="436.82" font-size="14.5" font-weight="400" fill="#666666" text-anchor="end" class="a fade18">Semantic Search</text>
-<rect x="270.98" y="313.66" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop29"/>
-<text x="164.73" y="357.82" font-size="14.5" font-weight="400" fill="#666666" text-anchor="end" class="a fade19">Pandas</text>
-<rect x="270.98" y="287.34" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop30"/>
-<text x="164.73" y="260.18" font-size="14.5" font-weight="400" fill="#666666" text-anchor="end" class="a fade20">NumPy</text>
-<rect x="294.81" y="277.52" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop31"/>
-<text x="222.13" y="181.18" font-size="14.5" font-weight="400" fill="#666666" text-anchor="end" class="a fade21">RAG</text>
+<rect x="311.50" y="201.10" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop22"/>
+<rect x="307.00" y="196.60" width="16" height="16" rx="3" fill="none" stroke="#FE6B3D" class="a blip0" opacity="0" stroke-width="2"/>
+<text x="315.00" y="147.00" font-size="14.5" font-weight="700" fill="#111111" text-anchor="middle" class="a fade12">Generative AI</text>
+<rect x="353.23" y="243.06" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop23"/>
+<rect x="348.73" y="238.56" width="16" height="16" rx="3" fill="none" stroke="#FE6B3D" class="a blip1" opacity="0" stroke-width="2"/>
+<text x="410.22" y="177.94" font-size="14.5" font-weight="400" fill="#666666" text-anchor="start" class="a fade13">AI Agents</text>
+<rect x="392.53" y="274.17" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop24"/>
+<rect x="388.03" y="269.67" width="16" height="16" rx="3" fill="none" stroke="#FE6B3D" class="a blip2" opacity="0" stroke-width="2"/>
+<text x="469.07" y="258.94" font-size="14.5" font-weight="700" fill="#111111" text-anchor="start" class="a fade14">Microsoft Foundry</text>
+<rect x="392.53" y="326.83" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop25"/>
+<rect x="388.03" y="322.33" width="16" height="16" rx="3" fill="none" stroke="#FE6B3D" class="a blip3" opacity="0" stroke-width="2"/>
+<text x="469.07" y="359.06" font-size="14.5" font-weight="700" fill="#111111" text-anchor="start" class="a fade15">Copilot Studio</text>
+<rect x="353.23" y="357.94" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop26"/>
+<rect x="348.73" y="353.44" width="16" height="16" rx="3" fill="none" stroke="#FE6B3D" class="a blip4" opacity="0" stroke-width="2"/>
+<text x="410.22" y="440.06" font-size="14.5" font-weight="400" fill="#666666" text-anchor="start" class="a fade16">LLM APIs</text>
+<rect x="311.50" y="357.30" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop27"/>
+<rect x="307.00" y="352.80" width="16" height="16" rx="3" fill="none" stroke="#FE6B3D" class="a blip5" opacity="0" stroke-width="2"/>
+<text x="315.00" y="471.00" font-size="14.5" font-weight="400" fill="#666666" text-anchor="middle" class="a fade17">Embeddings</text>
+<rect x="278.11" y="346.45" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop28"/>
+<rect x="273.61" y="341.95" width="16" height="16" rx="3" fill="none" stroke="#FE6B3D" class="a blip6" opacity="0" stroke-width="2"/>
+<text x="219.78" y="440.06" font-size="14.5" font-weight="400" fill="#666666" text-anchor="end" class="a fade18">Semantic Search</text>
+<rect x="257.48" y="318.05" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop29"/>
+<rect x="252.98" y="313.55" width="16" height="16" rx="3" fill="none" stroke="#FE6B3D" class="a blip7" opacity="0" stroke-width="2"/>
+<text x="160.93" y="359.06" font-size="14.5" font-weight="400" fill="#666666" text-anchor="end" class="a fade19">Pandas</text>
+<rect x="257.48" y="282.95" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop30"/>
+<rect x="252.98" y="278.45" width="16" height="16" rx="3" fill="none" stroke="#FE6B3D" class="a blip8" opacity="0" stroke-width="2"/>
+<text x="160.93" y="258.94" font-size="14.5" font-weight="400" fill="#666666" text-anchor="end" class="a fade20">NumPy</text>
+<rect x="286.46" y="266.04" width="7" height="7" rx="1" fill="#FE6B3D" class="a pop31"/>
+<rect x="281.96" y="261.54" width="16" height="16" rx="3" fill="none" stroke="#FE6B3D" class="a blip9" opacity="0" stroke-width="2"/>
+<text x="219.78" y="177.94" font-size="14.5" font-weight="400" fill="#666666" text-anchor="end" class="a fade21">RAG</text>
+<g class="a sweep" opacity="0" style="transform-box:view-box;transform-origin:315px 304px;animation-timing-function:linear"><rect x="314" y="162" width="2" height="142" fill="#FE6B3D"/><rect x="310" y="158" width="10" height="10" rx="2" fill="#FE6B3D"/></g>
+</g>
 </svg>

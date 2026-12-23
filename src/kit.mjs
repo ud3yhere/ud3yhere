@@ -3,7 +3,8 @@ import { createRequire } from 'node:module';
 import subsetFont from 'subset-font';
 
 const require = createRequire(import.meta.url);
-const fontFile = (w) => require.resolve(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff2`);
+const fontFile = (w) => w === 'serif'
+  ? require.resolve('@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') : require.resolve(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff2`);
 
 export const themes = {
   light: { mode: 'light', bg: '#FFFFFF', border: '#E5E5E5', text: '#111111', sub: '#666666', empty: '#F5F5F5', shades: ['#F5F5F5', '#FFD9CC', '#FFB59A', '#FE6B3D', '#C4461F'] },
@@ -29,7 +30,7 @@ export class Card {
   constructor(width, height, theme, label) {
     Object.assign(this, { width, height, theme, label });
     this.body = [];
-    this.chars = { 400: new Set(), 700: new Set() };
+    this.chars = { 400: new Set(), 700: new Set(), serif: new Set() };
     this.frames = new Map();
   }
   add(s) { this.body.push(s); }
@@ -67,11 +68,12 @@ export class Card {
     for (const [weight, set] of Object.entries(this.chars)) {
       if (!set.size) continue;
       const font = await subsetFont(await readFile(fontFile(weight)), [...set].join(''), { targetFormat: 'woff2' });
-      faces.push(`@font-face{font-family:'JBM';font-weight:${weight};src:url(data:font/woff2;base64,${font.toString('base64')}) format('woff2')}`);
+      faces.push(`@font-face{font-family:'${weight === 'serif' ? 'Cut' : 'JBM'}';font-weight:${weight === 'serif' ? 400 : weight};src:url(data:font/woff2;base64,${font.toString('base64')}) format('woff2')}`);
     }
     const css = [
       ...faces,
       "text{font-family:'JBM',ui-monospace,Menlo,Consolas,monospace}",
+      "text.serif{font-family:'Cut',Georgia,serif}",
       `.a{animation-duration:${LOOP}s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}`,
       '.noise{opacity:0}',
       ...[...this.frames].map(([id, k]) => `@keyframes ${id}{${k}}.${id}{animation-name:${id}}`),
@@ -80,6 +82,7 @@ export class Card {
     const { width: w, height: h, theme: t } = this;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(this.label)}">
 <title>${esc(this.label)}</title>
+<desc>${esc(this.label)}</desc>
 <style>${css}</style>
 <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="${t.bg}" stroke="${t.border}"/>
 ${this.body.join('\n')}

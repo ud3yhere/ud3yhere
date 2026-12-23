@@ -1,23 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150" height="44" viewBox="0 0 150 44" role="img" aria-label="Issue #433">
-<title>Issue #433</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="40" viewBox="0 0 172 40" role="img" aria-label="Open Issue #433 on GitHub">
+<title>Open Issue #433 on GitHub</title>
+<desc>Open Issue #433 on GitHub</desc>
 <style>@font-face{font-family:'JBM';font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAWYABAAAAAADOgAAAU+AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbHhyEFgZgP1NUQVRMAGQRCAqKaIk/Cx4AATYCJAMeBCAFhCYHIAwHGwULyB6FTdkzVhxJUuRMbPuZRxDRO/VnT4rrSHIQFUAqoqFAbuIQOmX3EeEXEzk8T3/9zn37B12K4qjxJoGlvpqn8RNJoRUOsPofgB32/621unOHqE2kBBqhkAppZ2ZPPyazi3kylVRI4haJPEK6RqiRVzoPPuZEjX6Ide0w9dsRYAEARQidEGDIkEGOi1e6cdIBc3MBCDDka6Y26kc9/MFxorZV8uC7fzSIE+hAM48lKofLtPTxmy+kr3JyW8zsm5TLIkA4SW5BOAYGzRYO2ebqheDiuJ6Ifl6HQ4a5dSoWRwOSaTSiVjUEmBKokW9FoYhsARnNVWyxkSxGCihS0WKoakiqAWKdkjwNnSSVDILgQEGjOAGe5usbmu0ibLdSs3wxVp7XKArWQOVIdCGYP6RARHCiYzkWcTMgQNfj56MhswAtOBYZs/PFC0c5BidvpziAbqlmtiih2OWUAQpQXHyzBJJYF6u5TbHZsOJjSIL159HLRnUfEVC1KQRWWLvLidp0g0KkJLLYd/kBuBzbbPNf+DUEXy7lNvL+8E2orXoHbBGEcFIggQL51HNgMCjA/02/XKIRCXQaoRIDgAAFkF7dB2oB9QVQQAMJNAIS6NaCGDE0YMtTb5mAGbN/E8c6f+s+84q7XOJ0pyVQFqID0WgT5eUZIAvyQVUAQAcAQpH0nIpG5+AEWLNREWdbGXrKneV6YtOu263UP90UUzPEhVFM/PWNN0SOePNN86TXX4fl8JfNk55NN19bt8gRrxgnvgTfdlCWecHdZqUH5YgHGr37RQOZF/EYF95jGCfexeF3N3hef53Xa8bOfNFMdQS8WsNrx8eYIyq3oSE+S1y4c9LrsI9/zSWWDJh9mDGV6TOEbE23LYaV4TNsmTWan1HsyVZpUMwIw5rSYUl0x5VI0jF4APmHjIOe6/ZQQlsNtV9qLF2SEg6wpD1cPqsTVN88flb4rPGrrfUonxYPNDTv7DmxxxBjZfGi/t7/3LuhqHV/U2n7yAHX4v3u+IVZLVsbG0MtiZ8ISWPXtqL6xdmh1B8Lyytfzc48/OoFkdss37LlqwbcgcKtY+u0haGCm/IKy8azMtI8iyP9rq0rV6wd3ThM2TS0JxjwhjwNzdVVSxs8IW9gX5D8aclgXcu27kM1x9bX76luqdldv37q8rNTR86fev6+4tHQlL+lu2XbUB3HnrHo9pSzTi6/rfD5a0JXs2Jz+3qvP+fhXu909u1b7NtPVl2PeaV5smM8eafToHdP1C7wXm/qJ9tmLnriopmUm/nx+Pj3uh6vaYX4ow+/VyjvxT+spmcJe/h/oPf7Op8i/GPzT01nzGVoR1C4zrszV8ZqczYrBuoqYrjn5w8VBtGBk4oYDeldbE7K1WuYqbc9jML/9uEGm3AOu1c8v88r7vWV+8q7dkS3/+7UtK+Ad1+59sLq+u+89Mvf7XPZaov2jXBQAAQ/8gS1bFiFY5dAJOeXspHNNltsgRXa9Ej7Vf3/0b/Hc30B1hblDJxuw6F5M40CphPRSBsJ3MdHHRYZHsOK031Y0+hYrCu0E0dIszjMIV9uOAFLEjgkJMDRWIyfGYMB1pswxm/cMkF+o4b08gkYMmBQ0HIBQfNN8xsybsYqE8ZNqDDfhFF9vAKmzRhaLLPVqiRDjdWNZrxtW9gduYY2e9XztV2orXoub1gA5ZP2mf4W+jCoJtnmnqBALx74lLWmTRgW0CvI1mNW0KAJ0ywolpSDJrF5qypVBgxtmm7WLpV6TRhTFY606hsLSmiS6M0F1AJR9S6ZO2b6KQ==) format('woff2')}
 text{font-family:'JBM',ui-monospace,Menlo,Consolas,monospace}
+text.serif{font-family:'Cut',Georgia,serif}
 .a{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
 .noise{opacity:0}
 @media (prefers-reduced-motion:reduce){.a{animation:none!important}}</style>
-<rect x="0.5" y="0.5" width="149" height="43" rx="12" fill="#FFFFFF" stroke="#E5E5E5"/>
-<rect x="20" y="12" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="24" y="12" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="28" y="12" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="16" y="16" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="32" y="16" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="16" y="20" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="24" y="20" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="32" y="20" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="16" y="24" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="32" y="24" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="20" y="28" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="24" y="28" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<rect x="28" y="28" width="3.5" height="3.5" rx="0.5" fill="#FE6B3D"/>
-<text x="46" y="28" font-size="15" font-weight="700" fill="#111111" text-anchor="start">Issue #433</text>
+<rect x="0.5" y="0.5" width="171" height="39" rx="12" fill="#FFFFFF" stroke="#E5E5E5"/>
+<rect x="1" y="1" width="170" height="38" rx="19" fill="#FFFFFF" stroke="#FE6B3D" stroke-width="1.5"/>
+<g fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="20" r="7.5"/><circle cx="24" cy="20" r="1.5" fill="#111111"/></g>
+<text x="42" y="25" font-size="15" font-weight="700" fill="#111111" text-anchor="start">Issue #433</text>
+<path d="M143 25l9-9m-7 0h7v7" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

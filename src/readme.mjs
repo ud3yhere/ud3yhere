@@ -8,13 +8,14 @@ export function readme(alts) {
   const img = (id, w) => pic(id, alts[id], w);
   const url = (s, type, n) => `https://github.com/${s.repo}/${type}/${n}`;
   const stories = C.stories.map((s, i) => {
-    return `${img(`story-${i + 1}`)}
+    return `${img(i ? `story-${i + 1}` : 'system')}
 
-<p><a href="${url(s, 'issues', s.issue)}">${img(`button-${i + 1}-issue`, '150')}</a> <a href="${url(s, 'pull', s.pr)}">${img(`button-${i + 1}-pr`, '150')}</a></p>`;
+<p><a href="${url(s, 'issues', s.issue)}"><img src="./assets/button-${i + 1}-issue-light.svg" height="44" alt="Open issue #${s.issue}"></a> <a href="${url(s, 'pull', s.pr)}"><img src="./assets/button-${i + 1}-pr-light.svg" height="44" alt="Open pull request #${s.pr}"></a></p>`;
   });
-  stories[0] += `\n\n${img('messy')}`;
-  const row = (a) => `<p>${a.map((r) => img(r.id, '49%')).join('\n')}</p>`;
+  const row = (a) => `<p>${a.map((r) => img(r.id, '410')).join('\n')}</p>`;
   return `${img('portrait-01')}
+
+<p><a href="https://udayworks.me"><img src="./assets/portfolio-light.svg" height="44" alt="See my portfolio at udayworks.me"></a></p>
 
 ${stories.join('\n\n')}
 
@@ -31,6 +32,6 @@ ${img('tools')}
 
 ${img('aura')}
 
-${C.footer}
+${img('signpost')}
 `;
 }

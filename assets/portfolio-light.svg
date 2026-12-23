@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="44" viewBox="0 0 230 44" role="img" aria-label="See my portfolio at udayworks.me">
+<title>See my portfolio at udayworks.me</title>
+<desc>See my portfolio at udayworks.me</desc>
+<style>@font-face{font-family:'JBM';font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAUMABAAAAAACeQAAASwAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiwbHhxaBmA/U1RBVEwAdBEICodYhiMLIgABNgIkA0AEIAWEJgcgDAcb9QfILgZj90KJSSjRysS4VtvYOvl4l4+HjzXz/b97G9ikSYHZokJQ5E8VVWcSWxC6FR5YWCZZda62+SHP+peBMrCTduRCnJIr4wSjWvi4x3/++Q8LUK75+V9Y9v/fO/23sYDyetgECjOO/i98TZs2pu1lASU2PRprYBhnncDCSBu2jSoj+zqWy58S6ABC6AqBQNHD0jbP2wTZR2IIIEUJIzAg2GZS3PTqca3fCZmIkzx6NaS9MvkLYmPcpbdDygG6MoFmoJKiOb7Ms3F3YIy8GXcWwAHYPc5Bb4wDJC2ucui7fw+Ae7DIvOL//2HMstG+CJC7v2IgV+RXLJIoHBZITIPEspTrJrMfAT7OTEeyhGkSFEJG3xGQp4gqX4A8C5ATIFFg2lRsEb6QnJItXmkRPiMLBzcvv3kjdBAGxM4lYTSBQw54H9xvn712Fly5ECN6eH2bLgJ6xHoQ1wHMAqaBiTi5JqA8SHrcgVg7Jy2/nbVqSmbxpMKpmekX10ejtejSCLohhCx7RBRV+MiyWGyZiDBt2ae09W9g8JAgjERgEA6P0yEDQyOgY/AR3fC6DA1/kCM68QM4U8e3ox42o6ia5SyIrVlHh7+bte5idbFeObiL1uqxWr1qGEI3RGBLXSx82S6G55flwyK7qs/hFm0IIcfZBx+FW0BMM0Di+lGkpS0E+QQaytyla3eZsjtNc11cX/OVBmjt1BkVKt0XKTkQK5OjZtv6e8jwPnrrLgzudKTSHT2DisxFHeO9/cSH7Q2n5/ELhQUKD3e0T27sIVkX2EF+o82N9ShbG1daRUWiArmbPzqksmHQ3iKZCP2aifUT/RoTgTRjLD25nt80OL+vddi2IIM0X5A3XTmgIBIXDRT8ReDl3D2ePXyKWsg+5jxc/KqIG/KE5gLj0oOpM56qK+e9sJTIaevgEK5f8HQ0V9ZWnvYAvsJIK0A6d7a0d5NHOLUPxZxt2BB94oTzcNniosJN5Ydlh8sXFRU5SCdY2yQZ8X7N5NrJkIQWEtlQ4k6sIwxGe29jibUEQ29PgLAWDwLj/tf5lvI7f7buyNd7NLvG21VcrH9a7Dd1pyJ++f7Zgm4xvh4Xd3dJsPWYBFQrgpYqttR7BEtqcGibV1QRLN09VIIEzEckYmb2Ls+uA4sPhDyhbBzb7YFTlxkf3ySvMxQHs8bxaT4qqC5emfLV2mHjtZqaa438bcgVElHpTSl6psFBkBuKXOsUBLmjzH79AlNnDf9LiS/+wvdPp/eD9b9++O/wqCrl8f+ESoLg9TDm2QHO/5wagHB9/ZSATMIAkICoyIAyHd4NTFBBGzR+E+AbBPq2QdMDqLberJCo3YRClC28gD8FCvM8QanpBSrssBqVVtCgMXOQhJVlakWCjhmo0vQC9XS0/6O+NBzn4qDlROWnZWehJ2ZgYWLmR2PgN8lLy8LJh8nFyaXDJBe7WSIGXj4WLk7VenXq1aNnoaGas6rzp7Z7CM2koQN1cPnb505xcZvH+xT1xXB3YKkmaIChggtaOLw8YGWgX2qZEEgCZi7eSbh5S4ufu5I6qEsXE8vg5wJ0Oum5OHQdUG3XEx0t4rmqjdILhOAnyOgT7gAAAAA=) format('woff2')}
+text{font-family:'JBM',ui-monospace,Menlo,Consolas,monospace}
+text.serif{font-family:'Cut',Georgia,serif}
+.a{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:ease-out;transform-box:fill-box;transform-origin:center}
+.noise{opacity:0}
+@media (prefers-reduced-motion:reduce){.a{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="229" height="43" rx="12" fill="#FFFFFF" stroke="#E5E5E5"/>
+<rect x="1" y="1" width="228" height="42" rx="20" fill="#FE6B3D"/>
+<text x="24" y="28" font-size="16" font-weight="700" fill="#111111" text-anchor="start">See my portfolio</text>
+<path d="M194 28l10-10m-8 0h8v8" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="230" viewBox="0 0 960 230">
+<style>
+text{font-family:'Courier New',monospace;fill:#111;font-size:14px}
+.h{font-family:Impact,'Arial Black',sans-serif;font-size:22px}
+</style>
+<rect width="960" height="230" fill="#FFF8E7"/>
+<rect x="6" y="6" width="948" height="218" fill="none" stroke="#111" stroke-width="5"/>
+<text class="h" x="30" y="44" font-size="26">ACHIEVEMENTS · OPEN SOURCE</text>
+<rect x="30" y="66" width="280" height="140" fill="#fff" stroke="#111" stroke-width="4"/>
+<rect x="30" y="66" width="280" height="36" fill="#FFD43B" stroke="#111" stroke-width="4"/>
+<text class="h" x="46" y="92">GOOGLE CODE-IN</text>
+<text x="46" y="128" font-weight="700">2018</text>
+<text x="46" y="152">FOSSASIA · 6 tasks</text>
+<text x="46" y="180" font-size="12">RARITY: COMMON</text>
+<rect x="340" y="66" width="280" height="140" fill="#fff" stroke="#111" stroke-width="4"/>
+<rect x="340" y="66" width="280" height="36" fill="#FE6B3D" stroke="#111" stroke-width="4"/>
+<text class="h" x="356" y="92">GSSOC 2026</text>
+<text x="356" y="128" font-weight="700">61 merged PRs</text>
+<text x="356" y="152">14 repos · top 0.5%</text>
+<text x="356" y="180" font-size="12">RARITY: RARE</text>
+<rect x="650" y="66" width="280" height="140" fill="#fff" stroke="#111" stroke-width="4"/>
+<rect x="650" y="66" width="280" height="36" fill="#FF4D7D" stroke="#111" stroke-width="4"/>
+<text class="h" x="666" y="92">ECSOC 2026</text>
+<text x="666" y="128" font-weight="700">LearnHub Project Admin</text>
+<text x="666" y="152">rank 37 / 86</text>
+<text x="666" y="180" font-size="12">RARITY: LEGENDARY</text>
+</svg>

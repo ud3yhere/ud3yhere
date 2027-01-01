@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1120 650" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
-  <title id="title">UDAY — Cross-Breed Developer RPG Character Sheet</title>
-  <desc id="desc">A responsive 4-act RPG character sheet for Uday (LV 26 — OSS, Full Stack Dev, Cloud Developer Azure, and Agentic AI). A fox-hybrid mascot scouts issues, locks in with orbiting Azure and Agentic nodes as six stat bars charge, celebrates a green deploy, and recharges at 2 AM.</desc>
+  <title id="title">UDAY — Developer Profile</title>
+  <desc id="desc">A responsive 4-act profile card for Uday (LV 26). Eight subjective developer attributes with baseline 73/100 charge as a fox-hybrid mascot scouts issues, locks in with orbiting Azure and Agentic nodes, celebrates a green deploy, and recharges at 2 AM.</desc>
 
   <defs>
     <clipPath id="cardClip">
@@ -81,6 +81,8 @@
       .gold   { fill: #FACC15; }
       .violet { fill: #A78BFA; }
       .ember  { fill: #FB923C; }
+      .teal   { fill: #2DD4BF; }
+      .fuchsia { fill: #E879F9; }
       .track  { fill: #19132E; }
 
       /* Entrance */
@@ -111,7 +113,6 @@
          Act IV  (80%–100%): 02:14 AM Cooldown
          ===================================================== */
 
-      /* Act visibility crossfades (smooth 3% overlap, zero snap) */
       .act1 { animation: act1Vis 14s ease-in-out infinite; }
       .act2 { animation: act2Vis 14s ease-in-out infinite; opacity: 0; }
       .act3 { animation: act3Vis 14s ease-in-out infinite; opacity: 0; }
@@ -261,7 +262,7 @@
         84%, 100%{ opacity: 0; transform: translate(-65px, 50px) scale(0.4); }
       }
 
-      /* Cheeky sweat drop right when CHA 45 finishes short */
+      /* Sweat drop when a score lands below the average */
       .sweat-drop { animation: sweatPop 14s ease-out infinite; opacity: 0; }
       @keyframes sweatPop {
         0%, 37%  { opacity: 0; transform: translateY(-6px) scale(0.6); }
@@ -270,7 +271,7 @@
         48%, 100%{ opacity: 0; transform: translateY(14px) scale(0.6); }
       }
 
-      /* Floating RPG "SYNERGY!" crit pop on Act III start */
+      /* Floating "SYNERGY!" pop on Act III start */
       .synergy-pop { animation: synergyPop 14s cubic-bezier(.2,.9,.3,1) infinite; opacity: 0; }
       @keyframes synergyPop {
         0%, 47%  { opacity: 0; transform: translateY(12px) scale(0.8); }
@@ -300,7 +301,7 @@
         97%, 100%{ opacity: 0; transform: translate(24px, -40px) scale(0.9); }
       }
 
-      /* Stat bars: synchronized to 14s master loop with staggered lock-in */
+      /* Stat bars: width = score x 2.9; charge animates scaleX 0.06 → 1 */
       .bar {
         transform-origin: 0 0;
         transform: scaleX(0.06);
@@ -337,11 +338,13 @@
       }
 
       .row1 .bar, .row1 .bar-spark, .row1 .score { animation-delay: 0s; }
-      .row2 .bar, .row2 .bar-spark, .row2 .score { animation-delay: 0.18s; }
-      .row3 .bar, .row3 .bar-spark, .row3 .score { animation-delay: 0.36s; }
-      .row4 .bar, .row4 .bar-spark, .row4 .score { animation-delay: 0.54s; }
-      .row5 .bar, .row5 .bar-spark, .row5 .score { animation-delay: 0.72s; }
-      .row6 .bar, .row6 .bar-spark, .row6 .score { animation-delay: 0.90s; }
+      .row2 .bar, .row2 .bar-spark, .row2 .score { animation-delay: 0.09s; }
+      .row3 .bar, .row3 .bar-spark, .row3 .score { animation-delay: 0.18s; }
+      .row4 .bar, .row4 .bar-spark, .row4 .score { animation-delay: 0.27s; }
+      .row5 .bar, .row5 .bar-spark, .row5 .score { animation-delay: 0.36s; }
+      .row6 .bar, .row6 .bar-spark, .row6 .score { animation-delay: 0.45s; }
+      .row7 .bar, .row7 .bar-spark, .row7 .score { animation-delay: 0.54s; }
+      .row8 .bar, .row8 .bar-spark, .row8 .score { animation-delay: 0.63s; }
 
       /* Reduced motion: rest cleanly on Peak / Shipped state */
       @media (prefers-reduced-motion: reduce) {
@@ -457,7 +460,6 @@
                   <g class="ear-l">
                     <path d="M -32 36 L -18 -80 L 60 -16 L 38 40 L -2 58 Z" fill="#F472B6" stroke="#0A0814" stroke-width="7" stroke-linejoin="round" />
                     <path d="M -13 -54 L 2 14 L 32 28 L 43 -8 Z" fill="#F9D3E8" />
-                    
                     <rect x="-27" y="-22" width="10" height="5" rx="2" transform="rotate(-12 -22 -20)" fill="#38BDF8" stroke="#0A0814" stroke-width="1.8" />
                   </g>
                 </g>
@@ -494,12 +496,10 @@
 
                 
                 <g class="act2">
-                  
                   <rect x="-56" y="18" width="118" height="26" rx="6" fill="url(#visorGlint)" stroke="#5EEAD4" stroke-width="1" stroke-opacity="0.5" />
                   <path d="M -44 26 L -18 31 L -30 41 Z M 24 31 L 50 26 L 38 41 Z" fill="#0A0814" />
                   <circle cx="-30" cy="32" r="2.8" fill="#5EEAD4" filter="url(#glow)" />
                   <circle cx="38" cy="32" r="2.8" fill="#38BDF8" filter="url(#glow)" />
-                  
                   <path d="M -48 15 L -16 24 M 22 24 L 54 15" stroke="#0A0814" stroke-width="4.5" stroke-linecap="round" />
                   <path d="M -4 48 L 12 48 L 4 55 Z" fill="#0A0814" />
                   <path d="M -8 60 H 16" stroke="#0A0814" stroke-width="3.8" stroke-linecap="round" />
@@ -507,15 +507,12 @@
 
                 
                 <g class="act3">
-                  
                   <ellipse cx="-52" cy="48" rx="11" ry="6" fill="#F472B6" opacity="0.42" />
                   <ellipse cx="58" cy="48" rx="11" ry="6" fill="#F472B6" opacity="0.42" />
-                  
                   <path d="M -44 35 Q -31 20 -18 35" fill="none" stroke="#0A0814" stroke-width="5.5" stroke-linecap="round" />
                   <path d="M 24 35 Q 37 20 50 35" fill="none" stroke="#0A0814" stroke-width="5.5" stroke-linecap="round" />
                   <polygon points="-31,20 -29,25 -24,27 -29,29 -31,34 -33,29 -38,27 -33,25" fill="#FACC15" />
                   <polygon points="37,20 39,25 44,27 39,29 37,34 35,29 30,27 35,25" fill="#FACC15" />
-                  
                   <path d="M -13 49 Q 4 74 21 49 Z" fill="#0A0814" />
                   <path d="M -5 50 L -1 57 L 3 50 Z" fill="#EEE9FF" />
                   <path d="M -4 62 Q 4 68 12 62 Q 4 58 -4 62 Z" fill="#F472B6" />
@@ -589,12 +586,12 @@
 
       
       <g class="attr-col">
-        <text x="428" y="99" class="display ink" font-size="30">CHARACTER ATTRIBUTES</text>
-        <text x="1084" y="97" text-anchor="end" class="mono dim" font-size="12">TOTAL <tspan class="ink" font-weight="700">405</tspan> / 600  ·  HYBRID-26</text>
+        <text x="428" y="99" class="display ink" font-size="30">DEVELOPER PROFILE</text>
+        <text x="1084" y="97" text-anchor="end" class="mono dim" font-size="12">BASELINE <tspan class="ink" font-weight="700">73</tspan> / 100</text>
         <path d="M 428 114 H 1084" stroke="#261F47" stroke-width="1.5" />
 
-        <text x="428" y="136" class="mono muted" font-size="11">STAT</text>
-        <text x="734" y="136" class="mono muted" font-size="11">CHARGE / 100</text>
+        <text x="428" y="136" class="mono muted" font-size="11">ATTRIBUTE</text>
+        <text x="734" y="136" class="mono muted" font-size="11">LEVEL / 100</text>
         <text x="1084" y="136" text-anchor="end" class="mono muted" font-size="11">SCORE</text>
 
         
@@ -604,97 +601,121 @@
 
         
         <g class="row1">
-          <text x="428" y="180" class="display pink" font-size="24">STR</text>
-          <text x="494" y="178" class="mono ink" font-size="16" font-weight="700">Strength</text>
-          <text x="494" y="200" class="mono dim" font-size="11.5">Shipping OSS &amp; full-stack builds</text>
+          <text x="428" y="180" class="display azure" font-size="24">SWA</text>
+          <text x="494" y="178" class="mono ink" font-size="16" font-weight="700">Self-awareness</text>
           <g transform="translate(734 164)">
             <rect class="track" width="290" height="16" rx="3" />
-            <line x1="217.5" y1="-2" x2="217.5" y2="18" stroke="#F472B6" stroke-width="1" stroke-opacity="0.45" />
-            <rect class="bar" width="217.5" height="16" rx="2" fill="#F472B6" />
+            <line x1="252.3" y1="-2" x2="252.3" y2="18" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.45" />
+            <rect class="bar" width="252.3" height="16" rx="2" fill="#38BDF8" />
             <rect width="290" height="16" fill="url(#barTicks)" />
-            <rect class="bar-spark" x="213" y="-3" width="5" height="22" rx="1.5" fill="#FFE4F1" filter="url(#glow)" />
+            <rect class="bar-spark" x="247.8" y="-3" width="5" height="22" rx="1.5" fill="#E0F2FE" filter="url(#glow)" />
           </g>
-          <text x="1084" y="180" text-anchor="end" class="display ink score" font-size="24">75</text>
+          <text x="1084" y="180" text-anchor="end" class="display ink score" font-size="24">87</text>
         </g>
-        <path d="M 428 218 H 1084" stroke="#221B3E" stroke-width="1" />
+        <path d="M 428 206 H 1084" stroke="#221B3E" stroke-width="1" />
 
         
         <g class="row2">
-          <text x="428" y="254" class="display mint" font-size="24">DEX</text>
-          <text x="494" y="252" class="mono ink" font-size="16" font-weight="700">Dexterity</text>
-          <text x="494" y="274" class="mono dim" font-size="11.5">Stack-hopping &amp; tool fluency</text>
-          <g transform="translate(734 238)">
+          <text x="428" y="232" class="display mint" font-size="24">EXE</text>
+          <text x="494" y="230" class="mono ink" font-size="16" font-weight="700">Execution</text>
+          <g transform="translate(734 216)">
             <rect class="track" width="290" height="16" rx="3" />
-            <line x1="203" y1="-2" x2="203" y2="18" stroke="#5EEAD4" stroke-width="1" stroke-opacity="0.45" />
-            <rect class="bar" width="203" height="16" rx="2" fill="#5EEAD4" />
+            <line x1="237.8" y1="-2" x2="237.8" y2="18" stroke="#5EEAD4" stroke-width="1" stroke-opacity="0.45" />
+            <rect class="bar" width="237.8" height="16" rx="2" fill="#5EEAD4" />
             <rect width="290" height="16" fill="url(#barTicks)" />
-            <rect class="bar-spark" x="198.5" y="-3" width="5" height="22" rx="1.5" fill="#E0FFFA" filter="url(#glow)" />
+            <rect class="bar-spark" x="233.3" y="-3" width="5" height="22" rx="1.5" fill="#E0FFFA" filter="url(#glow)" />
           </g>
-          <text x="1084" y="254" text-anchor="end" class="display ink score" font-size="24">70</text>
+          <text x="1084" y="232" text-anchor="end" class="display ink score" font-size="24">82</text>
         </g>
-        <path d="M 428 292 H 1084" stroke="#221B3E" stroke-width="1" />
+        <path d="M 428 258 H 1084" stroke="#221B3E" stroke-width="1" />
 
         
         <g class="row3">
-          <text x="428" y="328" class="display azure" font-size="24">INT</text>
-          <text x="494" y="326" class="mono ink" font-size="16" font-weight="700">Intelligence</text>
-          <text x="494" y="348" class="mono dim" font-size="11.5">Azure cloud &amp; agentic AI depth</text>
-          <g transform="translate(734 312)">
+          <text x="428" y="284" class="display gold" font-size="24">PRS</text>
+          <text x="494" y="282" class="mono ink" font-size="16" font-weight="700">Problem-solving</text>
+          <g transform="translate(734 268)">
             <rect class="track" width="290" height="16" rx="3" />
-            <line x1="203" y1="-2" x2="203" y2="18" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.45" />
-            <rect class="bar" width="203" height="16" rx="2" fill="#38BDF8" />
+            <line x1="229.1" y1="-2" x2="229.1" y2="18" stroke="#FACC15" stroke-width="1" stroke-opacity="0.45" />
+            <rect class="bar" width="229.1" height="16" rx="2" fill="#FACC15" />
             <rect width="290" height="16" fill="url(#barTicks)" />
-            <rect class="bar-spark" x="198.5" y="-3" width="5" height="22" rx="1.5" fill="#E0F2FE" filter="url(#glow)" />
+            <rect class="bar-spark" x="224.6" y="-3" width="5" height="22" rx="1.5" fill="#FFF8D6" filter="url(#glow)" />
           </g>
-          <text x="1084" y="328" text-anchor="end" class="display ink score" font-size="24">70</text>
+          <text x="1084" y="284" text-anchor="end" class="display ink score" font-size="24">79</text>
         </g>
-        <path d="M 428 366 H 1084" stroke="#221B3E" stroke-width="1" />
+        <path d="M 428 310 H 1084" stroke="#221B3E" stroke-width="1" />
 
         
         <g class="row4">
-          <text x="428" y="402" class="display violet" font-size="24">WIS</text>
-          <text x="494" y="400" class="mono ink" font-size="16" font-weight="700">Wisdom</text>
-          <text x="494" y="422" class="mono dim" font-size="11.5">System design &amp; tradeoff calls</text>
-          <g transform="translate(734 386)">
+          <text x="428" y="336" class="display violet" font-size="24">CON</text>
+          <text x="494" y="334" class="mono ink" font-size="16" font-weight="700">Consistency</text>
+          <g transform="translate(734 320)">
             <rect class="track" width="290" height="16" rx="3" />
-            <line x1="203" y1="-2" x2="203" y2="18" stroke="#A78BFA" stroke-width="1" stroke-opacity="0.45" />
-            <rect class="bar" width="203" height="16" rx="2" fill="#A78BFA" />
+            <line x1="214.6" y1="-2" x2="214.6" y2="18" stroke="#A78BFA" stroke-width="1" stroke-opacity="0.45" />
+            <rect class="bar" width="214.6" height="16" rx="2" fill="#A78BFA" />
             <rect width="290" height="16" fill="url(#barTicks)" />
-            <rect class="bar-spark" x="198.5" y="-3" width="5" height="22" rx="1.5" fill="#F1EBFF" filter="url(#glow)" />
+            <rect class="bar-spark" x="210.1" y="-3" width="5" height="22" rx="1.5" fill="#F1EBFF" filter="url(#glow)" />
           </g>
-          <text x="1084" y="402" text-anchor="end" class="display ink score" font-size="24">70</text>
+          <text x="1084" y="336" text-anchor="end" class="display ink score" font-size="24">74</text>
         </g>
-        <path d="M 428 440 H 1084" stroke="#221B3E" stroke-width="1" />
+        <path d="M 428 362 H 1084" stroke="#221B3E" stroke-width="1" />
 
         
         <g class="row5">
-          <text x="428" y="476" class="display ember" font-size="24">CHA</text>
-          <text x="494" y="474" class="mono ink" font-size="16" font-weight="700">Charisma</text>
-          <text x="494" y="496" class="mono dim" font-size="11.5">Letting clean PRs do the talking</text>
-          <g transform="translate(734 460)">
+          <text x="428" y="388" class="display pink" font-size="24">LRN</text>
+          <text x="494" y="386" class="mono ink" font-size="16" font-weight="700">Learning</text>
+          <g transform="translate(734 372)">
             <rect class="track" width="290" height="16" rx="3" />
-            <line x1="130.5" y1="-2" x2="130.5" y2="18" stroke="#FB923C" stroke-width="1" stroke-opacity="0.45" />
-            <rect class="bar" width="130.5" height="16" rx="2" fill="#FB923C" />
+            <line x1="205.9" y1="-2" x2="205.9" y2="18" stroke="#F472B6" stroke-width="1" stroke-opacity="0.45" />
+            <rect class="bar" width="205.9" height="16" rx="2" fill="#F472B6" />
             <rect width="290" height="16" fill="url(#barTicks)" />
-            <rect class="bar-spark" x="126" y="-3" width="5" height="22" rx="1.5" fill="#FFEDD5" filter="url(#glow)" />
+            <rect class="bar-spark" x="201.4" y="-3" width="5" height="22" rx="1.5" fill="#FFE4F1" filter="url(#glow)" />
           </g>
-          <text x="1084" y="476" text-anchor="end" class="display ink score" font-size="24">45</text>
+          <text x="1084" y="388" text-anchor="end" class="display ink score" font-size="24">71</text>
         </g>
-        <path d="M 428 514 H 1084" stroke="#221B3E" stroke-width="1" />
+        <path d="M 428 414 H 1084" stroke="#221B3E" stroke-width="1" />
 
         
         <g class="row6">
-          <text x="428" y="550" class="display gold" font-size="24">CON</text>
-          <text x="494" y="548" class="mono ink" font-size="16" font-weight="700">Constitution</text>
-          <text x="494" y="570" class="mono dim" font-size="11.5">Daily commits &amp; long-haul grit</text>
-          <g transform="translate(734 534)">
+          <text x="428" y="440" class="display ember" font-size="24">COM</text>
+          <text x="494" y="438" class="mono ink" font-size="16" font-weight="700">Communication</text>
+          <g transform="translate(734 424)">
             <rect class="track" width="290" height="16" rx="3" />
-            <line x1="217.5" y1="-2" x2="217.5" y2="18" stroke="#FACC15" stroke-width="1" stroke-opacity="0.45" />
-            <rect class="bar" width="217.5" height="16" rx="2" fill="#FACC15" />
+            <line x1="142.1" y1="-2" x2="142.1" y2="18" stroke="#FB923C" stroke-width="1" stroke-opacity="0.45" />
+            <rect class="bar" width="142.1" height="16" rx="2" fill="#FB923C" />
             <rect width="290" height="16" fill="url(#barTicks)" />
-            <rect class="bar-spark" x="213" y="-3" width="5" height="22" rx="1.5" fill="#FFF8D6" filter="url(#glow)" />
+            <rect class="bar-spark" x="137.6" y="-3" width="5" height="22" rx="1.5" fill="#FFEDD5" filter="url(#glow)" />
           </g>
-          <text x="1084" y="550" text-anchor="end" class="display ink score" font-size="24">75</text>
+          <text x="1084" y="440" text-anchor="end" class="display ink score" font-size="24">49</text>
+        </g>
+        <path d="M 428 466 H 1084" stroke="#221B3E" stroke-width="1" />
+
+        
+        <g class="row7">
+          <text x="428" y="492" class="display teal" font-size="24">COL</text>
+          <text x="494" y="490" class="mono ink" font-size="16" font-weight="700">Collaboration</text>
+          <g transform="translate(734 476)">
+            <rect class="track" width="290" height="16" rx="3" />
+            <line x1="179.8" y1="-2" x2="179.8" y2="18" stroke="#2DD4BF" stroke-width="1" stroke-opacity="0.45" />
+            <rect class="bar" width="179.8" height="16" rx="2" fill="#2DD4BF" />
+            <rect width="290" height="16" fill="url(#barTicks)" />
+            <rect class="bar-spark" x="175.3" y="-3" width="5" height="22" rx="1.5" fill="#CCFBF1" filter="url(#glow)" />
+          </g>
+          <text x="1084" y="492" text-anchor="end" class="display ink score" font-size="24">62</text>
+        </g>
+        <path d="M 428 518 H 1084" stroke="#221B3E" stroke-width="1" />
+
+        
+        <g class="row8">
+          <text x="428" y="544" class="display fuchsia" font-size="24">CRE</text>
+          <text x="494" y="542" class="mono ink" font-size="16" font-weight="700">Creativity</text>
+          <g transform="translate(734 528)">
+            <rect class="track" width="290" height="16" rx="3" />
+            <line x1="232" y1="-2" x2="232" y2="18" stroke="#E879F9" stroke-width="1" stroke-opacity="0.45" />
+            <rect class="bar" width="232" height="16" rx="2" fill="#E879F9" />
+            <rect width="290" height="16" fill="url(#barTicks)" />
+            <rect class="bar-spark" x="227.5" y="-3" width="5" height="22" rx="1.5" fill="#FAE8FF" filter="url(#glow)" />
+          </g>
+          <text x="1084" y="544" text-anchor="end" class="display ink score" font-size="24">80</text>
         </g>
       </g>
 

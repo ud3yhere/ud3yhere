@@ -551,7 +551,7 @@
 
       
       <g class="attr-col">
-        <text x="428" y="99" class="display ink" font-size="40">DEVELOPER PROFILE</text><text x="1084" y="97" text-anchor="end" class="mono dim" font-size="16">OVERALL <tspan class="ink" font-weight="700">73</tspan> / 100</text>
+        <text x="428" y="99" class="display ink" font-size="40">Me, In Progress</text><text x="1084" y="97" text-anchor="end" class="mono dim" font-size="16">OVERALL <tspan class="ink" font-weight="700">73</tspan> / 100</text>
         <path d="M 428 114 H 1084" stroke="#CFC6E3" stroke-width="1.5" /><text x="428" y="136" class="mono muted" font-size="15">ATTRIBUTE</text><text x="734" y="136" class="mono muted" font-size="15">LEVEL / 100</text><text x="1084" y="136" text-anchor="end" class="mono muted" font-size="15">SCORE</text>
 
 
